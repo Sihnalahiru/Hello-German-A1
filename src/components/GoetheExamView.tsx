@@ -197,10 +197,10 @@ export const GoetheExamView: React.FC<GoetheExamViewProps> = ({
     setPlayingQuestionId(qId);
 
     if (audioFile) {
-      const audio = new Audio(getLocalExamAudioUrl(audioFile));
-      audioElRef.current = audio;
-      audio.onended = () => setPlayingQuestionId(null);
-      audio.onerror = () => {
+      let fellBack = false;
+      const triggerFallback = () => {
+        if (fellBack) return;
+        fellBack = true;
         if (dialogue && dialogue.length > 0) {
           speakDialogue(dialogue, {
             rate: 0.94,
@@ -210,16 +210,15 @@ export const GoetheExamView: React.FC<GoetheExamViewProps> = ({
           setPlayingQuestionId(null);
         }
       };
-      audio.play().catch(() => {
-        if (dialogue && dialogue.length > 0) {
-          speakDialogue(dialogue, {
-            rate: 0.94,
-            onComplete: () => setPlayingQuestionId(null),
-          });
-        } else {
-          setPlayingQuestionId(null);
-        }
-      });
+
+      const audio = new Audio(getLocalExamAudioUrl(audioFile));
+      audio.setAttribute('playsinline', 'true');
+      audio.preload = 'auto';
+      audioElRef.current = audio;
+      audio.onended = () => setPlayingQuestionId(null);
+      audio.onerror = triggerFallback;
+      audio.load();
+      audio.play().catch(triggerFallback);
     } else if (dialogue && dialogue.length > 0) {
       speakDialogue(dialogue, {
         rate: 0.94,
@@ -311,12 +310,12 @@ export const GoetheExamView: React.FC<GoetheExamViewProps> = ({
               <span>Prüfungsmodus · 100 % Deutsch</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
-              Goethe-Zertifikat Prüfungssimulator (A1 & A2)
+              Goethe-Zertifikat Prüfungssimulator (8 Modelltests · A1 & A2)
             </h1>
             <p className="text-sm text-slate-200 leading-relaxed">
-              Trainieren Sie unter echten Prüfungsbedingungen: vier Module (Hören, Lesen,
-              Schreiben, Sprechen), echte Zeitvorgaben, begrenzte Audiowiedergabe und offizielle
-              Punkteauswertung (ab 60 von 100 Punkten: Bestanden).
+              Trainieren Sie mit 8 vollständigen Modelltests unter echten Prüfungsbedingungen: vier
+              Module (Hören, Lesen, Schreiben, Sprechen), echte Zeitvorgaben, begrenzte
+              Audiowiedergabe und offizielle Punkteauswertung (ab 60 von 100 Punkten: Bestanden).
             </p>
           </div>
 

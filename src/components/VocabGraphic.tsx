@@ -50,16 +50,23 @@ interface VocabGraphicProps {
 }
 
 const PHOTO_MAP: Record<string, string> = {
-  train: ILLUSTRATIONS.vocabTravelStation,
+  train: ILLUSTRATIONS.studyWorkMedia,
   travel: ILLUSTRATIONS.vocabTravelStation,
-  station: ILLUSTRATIONS.vocabTravelStation,
+  station: ILLUSTRATIONS.studyWorkMedia,
   food: ILLUSTRATIONS.vocabCafeFood,
   coffee: ILLUSTRATIONS.vocabCafeFood,
   restaurant: ILLUSTRATIONS.vocabCafeFood,
   shopping: ILLUSTRATIONS.vocabShoppingStore,
   supermarket: ILLUSTRATIONS.vocabShoppingStore,
-  greeting: ILLUSTRATIONS.heroGoetheStudy,
+  greeting: ILLUSTRATIONS.germanyBerlinHero,
   book: ILLUSTRATIONS.vocabAlphabetCards,
+  home: ILLUSTRATIONS.studyHomeCity,
+  city: ILLUSTRATIONS.studyHomeCity,
+  map: ILLUSTRATIONS.studyHomeCity,
+  work: ILLUSTRATIONS.studyWorkMedia,
+  laptop: ILLUSTRATIONS.studyWorkMedia,
+  grammar: ILLUSTRATIONS.studyGrammarDesk,
+  exam: ILLUSTRATIONS.heroGoetheStudy,
 };
 
 export const VocabGraphic: React.FC<VocabGraphicProps> = ({

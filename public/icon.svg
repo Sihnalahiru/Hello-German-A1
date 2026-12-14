@@ -1,24 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0F2942"/>
-      <stop offset="100%" stop-color="#1E3A5F"/>
+    <linearGradient id="bgPrem" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D2C49"/>
+      <stop offset="100%" stop-color="#091D32"/>
     </linearGradient>
-    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#D97706"/>
-      <stop offset="100%" stop-color="#F59E0B"/>
+    <linearGradient id="goldPrem" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#EAB308"/>
     </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <!-- Subtle German tricolor architectural bar at top -->
-  <rect x="96" y="88" width="106" height="12" rx="6" fill="#0F172A"/>
-  <rect x="203" y="88" width="106" height="12" rx="6" fill="#DC2626"/>
-  <rect x="310" y="88" width="106" height="12" rx="6" fill="#F59E0B"/>
-  <!-- Stylized headphones / listening arc -->
-  <path d="M136 264c0-66.3 53.7-120 120-120s120 53.7 120 120" fill="none" stroke="url(#gold)" stroke-width="24" stroke-linecap="round"/>
-  <rect x="112" y="252" width="44" height="84" rx="22" fill="#F8FAFC"/>
-  <rect x="356" y="252" width="44" height="84" rx="22" fill="#F8FAFC"/>
-  <!-- A1 Monogram -->
-  <text x="256" y="328" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="124" fill="#FFFFFF" letter-spacing="-4">A1</text>
-  <text x="256" y="408" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="38" fill="#FCD34D" letter-spacing="4">DEUTSCH</text>
+  <rect width="512" height="512" rx="112" fill="url(#bgPrem)"/>
+  <!-- Subtle German Tricolor Crown Bar -->
+  <rect x="176" y="70" width="52" height="10" rx="5" fill="#111827"/>
+  <rect x="230" y="70" width="52" height="10" rx="5" fill="#DC2626"/>
+  <rect x="284" y="70" width="52" height="10" rx="5" fill="#FACC15"/>
+  <!-- Minimalist Brandenburg Gate Quadriga & Arch -->
+  <rect x="218" y="102" width="76" height="22" rx="4" fill="url(#goldPrem)"/>
+  <circle cx="256" cy="96" r="10" fill="url(#goldPrem)"/>
+  <rect x="128" y="132" width="256" height="22" rx="5" fill="url(#goldPrem)"/>
+  <rect x="116" y="160" width="280" height="16" rx="4" fill="url(#goldPrem)"/>
+  <!-- Gate Columns -->
+  <rect x="136" y="180" width="22" height="196" rx="4" fill="url(#goldPrem)"/>
+  <rect x="182" y="180" width="20" height="196" rx="4" fill="url(#goldPrem)"/>
+  <rect x="310" y="180" width="20" height="196" rx="4" fill="url(#goldPrem)"/>
+  <rect x="354" y="180" width="22" height="196" rx="4" fill="url(#goldPrem)"/>
+  <!-- Central Emerald Owl Crest -->
+  <circle cx="256" cy="284" r="68" fill="#0D2C49" stroke="#58CC02" stroke-width="10"/>
+  <path d="M214 274c0-20 18-32 42-32s42 12 42 32c0 24-18 46-42 52-24-6-42-28-42-52z" fill="#58CC02"/>
+  <circle cx="238" cy="272" r="10" fill="#0D2C49"/>
+  <circle cx="274" cy="272" r="10" fill="#0D2C49"/>
+  <circle cx="240" cy="270" r="4" fill="#FFFFFF"/>
+  <circle cx="276" cy="270" r="4" fill="#FFFFFF"/>
+  <polygon points="256,282 248,294 264,294" fill="#FACC15"/>
+  <!-- German Flag Ribbon Emblem at Base -->
+  <rect x="218" y="388" width="76" height="10" rx="3" fill="#111827"/>
+  <rect x="218" y="398" width="76" height="10" rx="3" fill="#DC2626"/>
+  <rect x="218" y="408" width="76" height="10" rx="3" fill="#FACC15"/>
 </svg>

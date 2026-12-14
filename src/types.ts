@@ -167,7 +167,7 @@ export interface ExamSprechenCard {
 export interface GoetheExamSet {
   id: string;
   level: Level;
-  modelltestNumber: 1 | 2 | 3;
+  modelltestNumber: 1 | 2 | 3 | 4;
   titel: string;
   untertitel: string;
   hoerenMinutes: number;

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Volume2, Play, Square } from 'lucide-react';
 import { motion } from 'motion/react';
 import { ExamDialogueLine } from '../types';
@@ -14,12 +14,29 @@ export const AudioSpeedButtons: React.FC<AudioSpeedButtonsProps> = ({
   compact = false,
 }) => {
   const [speakingMode, setSpeakingMode] = useState<'normal' | 'slow' | null>(null);
+  const mountedRef = useRef(true);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
 
   const play = (mode: 'normal' | 'slow') => {
+    if (speakingMode === mode) {
+      stopGermanSpeech();
+      setSpeakingMode(null);
+      return;
+    }
     setSpeakingMode(mode);
     speakGerman(text, {
       rate: mode === 'slow' ? 0.65 : 0.96,
-      onEnd: () => setSpeakingMode(null),
+      onEnd: () => {
+        if (mountedRef.current) {
+          setSpeakingMode(null);
+        }
+      },
     });
   };
 
@@ -78,6 +95,14 @@ export const DialogueWaveformPlayer: React.FC<DialogueWaveformPlayerProps> = ({
   const [isPlaying, setIsPlaying] = useState(false);
   const [activeLineIdx, setActiveLineIdx] = useState<number>(-1);
   const [slowMode, setSlowMode] = useState(false);
+  const mountedRef = useRef(true);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
 
   const togglePlay = () => {
     if (isPlaying) {
@@ -90,10 +115,14 @@ export const DialogueWaveformPlayer: React.FC<DialogueWaveformPlayerProps> = ({
     setIsPlaying(true);
     speakDialogue(lines, {
       rate: slowMode ? 0.72 : 0.96,
-      onLineStart: (idx) => setActiveLineIdx(idx),
+      onLineStart: (idx) => {
+        if (mountedRef.current) setActiveLineIdx(idx);
+      },
       onComplete: () => {
-        setIsPlaying(false);
-        setActiveLineIdx(-1);
+        if (mountedRef.current) {
+          setIsPlaying(false);
+          setActiveLineIdx(-1);
+        }
       },
     });
   };

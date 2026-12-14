@@ -739,5 +739,205 @@ export const A2_EXAM_SETS: GoetheExamSet[] = [
         visualTag: 'gift'
       }
     ]
+  },
+
+  // ==================== A2 MODELLTEST 4 ====================
+  {
+    id: 'a2-modelltest-4',
+    level: 'A2',
+    modelltestNumber: 4,
+    titel: 'Goethe-Zertifikat A2 — Modelltest 4',
+    untertitel: 'Komplettes Prüfungstraining: Arbeitsleben, Medien, Behörden & Freizeit',
+    hoerenMinutes: 30,
+    lesenMinutes: 30,
+    schreibenMinutes: 30,
+    sprechenMinutes: 15,
+    hoerenQuestions: [
+      {
+        id: 'a2m4_h1', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 1', maxPlays: 1,
+        situation: 'Sie hören eine Nachricht auf dem Anrufbeantworter der Autowerkstatt:',
+        frage: 'Wann kann Herr Silva sein Auto heute abholen?',
+        dialogue: [{ speaker: 'A', text: 'Guten Tag Herr Silva, hier ist die Autowerkstatt Richter. Die Reparatur hat etwas länger gedauert, weil ein Ersatzteil fehlte. Ab 17 Uhr 30 steht Ihr Wagen zur Abholung bereit.' }],
+        options: ['a) Sofort am Mittag.', 'b) Ab 17:30 Uhr.', 'c) Erst morgen Vormittag.'],
+        correctIndex: 1,
+        erklaerung: 'Der Wagen ist ab 17:30 Uhr abholbereit.'
+      },
+      {
+        id: 'a2m4_h2', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 2', maxPlays: 1,
+        situation: 'Sie hören im Radio den Wetterbericht fürs Wochenende:',
+        frage: 'Wie wird das Wetter am Sonntag in Süddeutschland?',
+        dialogue: [{ speaker: 'B', text: 'Am Samstag bleibt es noch wolkig und windig. Am Sonntag setzt sich jedoch in ganz Süddeutschland die Sonne durch und die Temperaturen steigen auf freundliche vierundzwanzig Grad.' }],
+        options: ['a) Regnerisch und kalt.', 'b) Sonnig und warm (24 °C).', 'c) Sehr stürmisch.'],
+        correctIndex: 1,
+        erklaerung: 'Am Sonntag scheint in Süddeutschland die Sonne bei 24 Grad.'
+      },
+      {
+        id: 'a2m4_h3', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 3', maxPlays: 1,
+        situation: 'Sie hören eine Durchsage im Zug:',
+        frage: 'Wo sollen Reisende mit Ziel „Köln Messe/Deutz“ aussteigen?',
+        dialogue: [{ speaker: 'A', text: 'Meine Damen und Herren, wegen Bauarbeiten endet dieser Regionalexpress heute bereits in Köln Hauptbahnhof. Bitte nutzen Sie für die Weiterfahrt nach Köln Messe/Deutz die S-Bahn ab Gleis zehn.' }],
+        options: ['a) Am Köln Hauptbahnhof umsteigen.', 'b) Im Zug sitzen bleiben.', 'c) Einen Bus vor dem Bahnhof nehmen.'],
+        correctIndex: 0,
+        erklaerung: 'Der Zug endet am Hauptbahnhof; dort steigt man in die S-Bahn auf Gleis 10 um.'
+      },
+      {
+        id: 'a2m4_h4', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 4', maxPlays: 1,
+        situation: 'Sie hören eine Information beim Sportverein:',
+        frage: 'Was muss man für den neuen Schwimmkurs zuerst tun?',
+        dialogue: [{ speaker: 'B', text: 'Wenn Sie sich für unseren Fitness- oder Schwimmkurs anmelden möchten, laden Sie bitte das Formular auf unserer Website herunter und bringen Sie es unterschrieben ins Büro.' }],
+        options: ['a) Eine Postkarte schreiben.', 'b) Das Formular online herunterladen.', 'c) Bar im Schwimmbad bezahlen.'],
+        correctIndex: 1,
+        erklaerung: 'Man lädt zuerst das Anmeldeformular von der Website herunter.'
+      },
+      {
+        id: 'a2m4_h5', teil: 2, nummerLabel: 'Teil 2 · Aufgabe 5', maxPlays: 1,
+        situation: 'Ein Gespräch über den neuen Job im Homeoffice:',
+        frage: 'Miriam findet es gut, dass sie im Homeoffice keine Fahrzeit zur Arbeit hat.',
+        dialogue: [
+          { speaker: 'A', text: 'Wie gefällt dir deine neue Arbeit von zu Hause, Miriam?' },
+          { speaker: 'B', text: 'Super! Ich spare jeden Tag über eine Stunde Fahrtzeit in der U-Bahn. Nur das gemeinsame Mittagessen mit den Kollegen vermisse ich manchmal.' }
+        ],
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 0,
+        erklaerung: 'Sie freut sich, täglich über eine Stunde Fahrtzeit zu sparen.'
+      },
+      {
+        id: 'a2m4_h6', teil: 2, nummerLabel: 'Teil 2 · Aufgabe 6', maxPlays: 1,
+        situation: 'Fortsetzung des Gesprächs:',
+        frage: 'Miriam muss fünf Tage pro Woche ins Büro fahren.',
+        dialogue: [
+          { speaker: 'A', text: 'Musst du denn überhaupt nicht mehr in die Firma?' },
+          { speaker: 'B', text: 'Doch, dienstags und donnerstags treffe ich mich mit meinem Team direkt im Büro.' }
+        ],
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 1,
+        erklaerung: 'Sie fährt nur zweimal pro Woche (dienstags und donnerstags) ins Büro.'
+      },
+      {
+        id: 'a2m4_h7', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 7', maxPlays: 2,
+        frage: 'Warum möchte Jonas ein neues Konto eröffnen?',
+        dialogue: [
+          { speaker: 'A', text: 'Brauchst du wirklich ein zweites Bankkonto, Jonas?' },
+          { speaker: 'B', text: 'Ja, ich möchte meine Miete und mein Gehalt sauber von meinem Sparkonto für den Urlaub trennen.' }
+        ],
+        options: ['a) Für seine Urlaubsersparnisse.', 'b) Weil er seine Karte verloren hat.', 'c) Er möchte einen Kredit.'],
+        correctIndex: 0,
+        erklaerung: 'Er will ein separates Sparkonto für seinen Urlaub führen.'
+      },
+      {
+        id: 'a2m4_h8', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 8', maxPlays: 2,
+        frage: 'Was macht Frau De Silva am liebsten mit ihrem Smartphone?',
+        dialogue: [
+          { speaker: 'A', text: 'Nutzen Sie Ihr Handy viel für soziale Medien?' },
+          { speaker: 'B', text: 'Eigentlich kaum. Am liebsten höre ich auf dem Weg zur Arbeit deutsche Podcasts und schlage neue Wörter nach.' }
+        ],
+        options: ['a) Videos hochladen.', 'b) Podcasts hören und Wörter nachschlagen.', 'c) Computerspiele spielen.'],
+        correctIndex: 1,
+        erklaerung: 'Sie hört am liebsten deutsche Podcasts und schlägt neue Wörter nach.'
+      }
+    ],
+    lesenQuestions: [
+      {
+        id: 'a2m4_l1', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 1',
+        kontextTitel: 'Mitteilung vom Personalbüro',
+        textPassage: 'Liebe Kolleginnen und Kollegen, ab nächsten Monat bieten wir allen Mitarbeitern das „Deutschlandticket“ für Bus und Bahn zum halben Preis an. Wenn Sie Interesse haben, tragen Sie sich bis zum 20. Mai in die Liste im Intranet ein.',
+        frage: 'Die Mitarbeiter bekommen das Ticket kostenlos von der Firma.',
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 1,
+        erklaerung: 'Sie bekommen es zum halben Preis (50 % Rabatt), nicht kostenlos.'
+      },
+      {
+        id: 'a2m4_l2', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 2',
+        kontextTitel: 'Artikel über Flohmärkte in Deutschland',
+        textPassage: 'Immer mehr junge Leute in Großstädten kaufen Kleidung, Bücher und Möbel gebraucht auf dem Flohmarkt oder über Kleinanzeigen im Internet. So spart man nicht nur viel Geld, sondern schützt auch die Umwelt, weil weniger Müll entsteht.',
+        frage: 'Gebrauchte Sachen zu kaufen ist gut für den Geldbeutel und die Umwelt.',
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 0,
+        erklaerung: 'Laut Text spart man Geld und produziert weniger Müll.'
+      },
+      {
+        id: 'a2m4_l3', teil: 2, nummerLabel: 'Teil 2 · Aufgabe 3',
+        kontextTitel: 'Portal für Weiterbildung',
+        textPassage: 'Kurs A: Bewerbungstraining für Pflegekräfte & Techniker — Lebenslauf schreiben und Vorstellungsgespräche üben (jeden Dienstagabend online).',
+        textPassageB: 'Kurs B: Fotografie-Workshop am Bodensee — Drei Tage Naturfotos im Freien machen (inklusive Übernachtung).',
+        frage: 'Sie suchen eine neue Arbeitsstelle in Deutschland und möchten lernen, wie man einen guten Lebenslauf schreibt.',
+        options: ['Kurs A (Bewerbungstraining)', 'Kurs B (Fotografie-Workshop)'],
+        correctIndex: 0,
+        erklaerung: 'Kurs A trainiert Lebenslauf und Vorstellungsgespräche.'
+      },
+      {
+        id: 'a2m4_l4', teil: 2, nummerLabel: 'Teil 2 · Aufgabe 4',
+        kontextTitel: 'Online-Bank',
+        textPassage: 'Bereich A: Dauerauftrag einrichten — Überweisen Sie Ihre monatliche Miete automatisch immer am 1. des Monats.',
+        textPassageB: 'Bereich B: Karte sperren — Melden Sie hier sofort den Verlust oder Diebstahl Ihrer Bankkarte rund um die Uhr.',
+        frage: 'Sie haben Ihre Geldkarte in der Straßenbahn verloren und müssen sie sofort blockieren lassen.',
+        options: ['Bereich A (Dauerauftrag)', 'Bereich B (Karte sperren)'],
+        correctIndex: 1,
+        erklaerung: 'In Bereich B kann man verlorene Karten sofort sperren lassen.'
+      },
+      {
+        id: 'a2m4_l5', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 5',
+        kontextTitel: 'E-Mail von einer Freundin',
+        textPassage: 'Liebe Amaya, danke für deine Glückwünsche zur bestandenen Fahrprüfung! Jetzt darf ich endlich Auto fahren. Am Wochenende möchte ich meine Eltern auf dem Land besuchen und dich nächste Woche zum Essen einladen.',
+        frage: 'Amaya hat gerade ihre Fahrprüfung bestanden.',
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 1,
+        erklaerung: 'Die Schreiberin der E-Mail hat bestanden und dankt Amaya für die Glückwünsche.'
+      },
+      {
+        id: 'a2m4_l6', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 6',
+        kontextTitel: 'Hinweis zur Mülltrennung (Pfand)',
+        textPassage: 'Bitte werfen Sie Plastikflaschen mit dem deutschen Pfandzeichen nicht in den Hausmüll! Bringen Sie die leeren Flaschen in den Supermarkt zurück und erhalten Sie 25 Cent pro Flasche am Pfandautomaten.',
+        frage: 'Für eine leere Pfandflasche bekommt man im Supermarkt 25 Cent zurück.',
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 0,
+        erklaerung: 'Am Pfandautomaten erhält man 25 Cent pro Pfandflasche zurück.'
+      }
+    ],
+    schreiben: {
+      teil1Titel: 'Teil 1 · Kurze Nachricht an den Vermieter (20–30 Wörter)',
+      teil1Kontext: 'Seit gestern funktioniert das warme Wasser in Ihrem Badezimmer nicht mehr. Schreiben Sie Ihrem Vermieter Herrn Krause eine kurze SMS.',
+      formFields: [
+        { id: 's1', label: 'Empfänger', placeholder: 'Herr Krause', sampleValue: 'Herr Krause' },
+        { id: 's2', label: 'Ihre Nachricht (Problem + wann Handwerker kommen können + Dank)', placeholder: 'Schreiben Sie hier...', sampleValue: 'Sehr geehrter Herr Krause, seit gestern haben wir leider kein warmes Wasser im Bad. Wann kann ein Handwerker vorbeikommen? Ich bin morgen ab 15 Uhr zu Hause. Vielen Dank! M. Perera' }
+      ],
+      teil2Titel: 'Teil 2 · Formelle E-Mail an eine Sprachschule (30–40 Wörter)',
+      teil2Aufgabe: 'Sie haben sich für das Goethe-Zertifikat A2 angemeldet, müssen den Prüfungstermin aber wegen einer Dienstreise verschieben. Schreiben Sie an das Prüfungsbüro.',
+      teil2Punkte: [
+        'Nennen Sie Ihr Prüfungsdatum und den Grund für die Verschiebung.',
+        'Fragen Sie nach einem neuen Termin im nächsten Monat.',
+        'Fragen Sie, ob dadurch zusätzliche Kosten entstehen.'
+      ],
+      minWords: 32,
+      musterloesung: 'Sehr geehrte Damen und Herren,\nich habe mich für die A2-Prüfung am 12. Mai angemeldet. Leider muss ich an diesem Tag eine wichtige Dienstreise machen. Kann ich meine Prüfung bitte auf den Juni verschieben? Entstehen dafür zusätzliche Gebühren?\nMit freundlichen Grüßen\nSanduni Perera'
+    },
+    sprechenCards: [
+      {
+        id: 'a2m4_sp1', teil: 1,
+        titel: 'Teil 1 · Im Gespräch über Alltag & Medien',
+        anweisung: 'Stellen Sie sich gegenseitig Fragen zu mindestens vier Stichpunkten.',
+        stichpunkte: ['Handy & Internet', 'Arbeitsweg', 'Lieblingsessen', 'Wochenende'],
+        beispielAntwort: '„Wie oft nutzt du dein Smartphone zum Deutschlernen?“ — „Fast jeden Tag im Bus höre ich zehn Minuten lang deutsche Dialoge und lerne zehn neue Karteikarten.“',
+        visualTag: 'laptop'
+      },
+      {
+        id: 'a2m4_sp2', teil: 2,
+        titel: 'Teil 2 · Über eigene Erfahrungen erzählen (Mein Beruf oder Traumjob)',
+        anweisung: 'Sprechen Sie frei über Ihre aktuelle Arbeit oder Ihren Traumberuf in Deutschland.',
+        thema: 'Arbeit, Kollegen & Arbeitszeiten',
+        stichpunkte: ['Welchen Beruf haben Sie?', 'Wie lange arbeiten Sie pro Tag?', 'Was macht Spaß?', 'Was ist schwierig?'],
+        beispielAntwort: 'Ich arbeite seit drei Jahren als Mechatroniker. Meine Schicht beginnt um 7 Uhr morgens und endet um 15:30 Uhr. Mir gefällt die Arbeit im Team sehr gut, weil alle Kollegen hilfsbereit sind. Manchmal muss man allerdings auch am Samstag arbeiten.',
+        visualTag: 'work'
+      },
+      {
+        id: 'a2m4_sp3', teil: 3,
+        titel: 'Teil 3 · Gemeinsam einen Ausflug nach Berlin planen',
+        anweisung: 'Sie möchten am Wochenende mit einem Freund einen Tagesausflug nach Berlin machen. Planen Sie gemeinsam!',
+        thema: 'Tagesausflug mit dem Zug',
+        stichpunkte: ['Wann fahren wir ab (Zug)?', 'Welche Sehenswürdigkeiten besuchen wir?', 'Wo essen wir zu Mittag?', 'Wer bucht die Tickets?'],
+        beispielAntwort: '„Wollen wir am Samstag schon um 8 Uhr mit dem ICE nach Berlin fahren?“ — „Ja gern! Am Vormittag besichtigen wir das Brandenburger Tor und mittags essen wir eine echte Berliner Currywurst. Ich buche heute Abend die Sparpreis-Tickets online!“',
+        visualTag: 'train'
+      }
+    ]
   }
 ];

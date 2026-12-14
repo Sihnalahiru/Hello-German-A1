@@ -25,6 +25,7 @@ import {
 import { motion } from 'motion/react';
 import { CurriculumChapter, GameProgressState } from '../types';
 import { MascotOwl } from './MascotOwl';
+import { GermanAtmosphereStrip } from './StudyAnimations';
 import { playClickSound } from '../utils/soundEffects';
 
 interface SkillPathViewProps {
@@ -85,7 +86,7 @@ export const SkillPathView: React.FC<SkillPathViewProps> = ({
   onOpenAlphabet,
   onOpenExam,
 }) => {
-  const { uiLang, level, dailyXp, dailyGoalXp, streakDays, chapterStars, learnedVocabIds } = progress;
+  const { uiLang, level, dailyXp, dailyGoalXp, streakDays, chapterStars, learnedVocabIds, examHistory } = progress;
 
   const pct = Math.min(100, Math.round((dailyXp / dailyGoalXp) * 100));
   const circumference = 2 * Math.PI * 26;
@@ -94,6 +95,17 @@ export const SkillPathView: React.FC<SkillPathViewProps> = ({
   const completedInLevel = chapters.filter((ch) => (chapterStars[ch.id] ?? 0) > 0).length;
   const totalStarsInLevel = chapters.reduce((acc, ch) => acc + (chapterStars[ch.id] ?? 0), 0);
   const totalVocabInLevel = chapters.reduce((acc, ch) => acc + ch.vocab.length, 0);
+
+  const levelExamRecords = examHistory.filter((r) => r.level === level);
+  const examBonus = levelExamRecords.some((r) => r.passed) ? 20 : levelExamRecords.length > 0 ? 10 : 0;
+  const readinessPct = Math.min(
+    100,
+    Math.round(
+      (completedInLevel / Math.max(1, chapters.length)) * 55 +
+        Math.min(1, learnedVocabIds.length / Math.max(1, totalVocabInLevel)) * 25 +
+        examBonus
+    )
+  );
 
   return (
     <div className="space-y-6 pb-10">
@@ -214,6 +226,9 @@ export const SkillPathView: React.FC<SkillPathViewProps> = ({
           </div>
         </motion.div>
       </div>
+
+      {/* Authentic German Atmosphere & Exam Readiness Card */}
+      <GermanAtmosphereStrip uiLang={uiLang} level={level} readinessPct={readinessPct} />
 
       {/* Winding Zig-Zag Duolingo Stepping-Stone Path */}
       <div className="relative rounded-3xl border-2 border-slate-200 bg-white py-8 px-3 sm:px-8 overflow-hidden">

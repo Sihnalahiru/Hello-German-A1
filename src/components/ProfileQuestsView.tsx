@@ -226,31 +226,23 @@ export const ProfileQuestsView: React.FC<ProfileQuestsViewProps> = ({
           </div>
 
           <div className="rounded-3xl border-2 border-rose-200 bg-rose-50/50 p-6 space-y-3">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-[#FF4B4B]">
                 <Heart className="w-5 h-5 fill-current" />
                 <h3 className="text-base font-black text-slate-900">
                   Hearts: <span className="font-mono-nums">{hearts} / 5</span>
                 </h3>
               </div>
+              <span className="rounded-xl bg-white border border-rose-200 px-2.5 py-1 text-[11px] font-black text-[#FF4B4B]">
+                ∞ Unlimited
+              </span>
             </div>
             <p className="text-xs text-slate-600">
               {uiLang === 'si'
-                ? 'ප්‍රශ්න වැරදීමෙන් අඩු වූ හදවත් (Hearts) නැවත පුරවා ගන්න.'
-                : 'Refill your quiz hearts anytime using 20 Gems or free daily study boost.'}
+                ? 'හදවත් 0 වුවද ඔබට ඕනෑම වේලාවක නොමිලේ සහ අසීමිතව පුහුණු විය හැක!'
+                : 'Hearts never lock your lessons — practice unlimitedly anytime and refill to 5/5 free.'}
             </p>
             <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                disabled={hearts >= 5 || gems < 20}
-                onClick={() => {
-                  playFanfareSound();
-                  onRefillHearts(20);
-                }}
-                className="rounded-2xl border-2 border-b-4 border-[#EA2B2B] bg-[#FF4B4B] px-4 py-2 text-xs font-black text-white disabled:opacity-40 cursor-pointer min-h-[42px]"
-              >
-                Refill 5 Hearts (20 Gems)
-              </button>
               <button
                 type="button"
                 disabled={hearts >= 5}
@@ -258,9 +250,15 @@ export const ProfileQuestsView: React.FC<ProfileQuestsViewProps> = ({
                   playFanfareSound();
                   onRefillHearts(0);
                 }}
-                className="rounded-2xl border-2 border-b-4 border-slate-300 bg-white px-4 py-2 text-xs font-black text-slate-700 disabled:opacity-40 cursor-pointer min-h-[42px]"
+                className="rounded-2xl border-2 border-b-4 border-[#EA2B2B] bg-[#FF4B4B] px-4 py-2 text-xs font-black text-white disabled:opacity-45 cursor-pointer min-h-[42px]"
               >
-                Free Practice Boost
+                {hearts >= 5
+                  ? uiLang === 'si'
+                    ? 'හදවත් සම්පූර්ණයි (5/5)'
+                    : 'Hearts Full (5/5)'
+                  : uiLang === 'si'
+                  ? 'නොමිලේ හදවත් පුරවන්න (5/5)'
+                  : 'Free Instant Refill (5/5)'}
               </button>
             </div>
           </div>

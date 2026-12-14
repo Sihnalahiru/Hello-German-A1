@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { GRAMMAR_TOPICS } from '../data/grammarData';
 import { Level, UiLanguage } from '../types';
 import { AudioSpeedButtons } from './AudioControls';
+import { GrammarMiniAnimation, getGrammarIllustration } from './StudyAnimations';
 import { playClickSound, playCorrectSound, playWrongSound } from '../utils/soundEffects';
 
 interface GrammarViewProps {
@@ -31,6 +32,7 @@ export const GrammarView: React.FC<GrammarViewProps> = ({
 
   const activeTopic =
     visibleTopics.find((t) => t.id === selectedTopicId) ?? visibleTopics[0] ?? GRAMMAR_TOPICS[0];
+  const topicIllustration = getGrammarIllustration(activeTopic.id);
 
   const handleDrillChoice = (drillKey: string, option: string, correct: string) => {
     if (drillAnswers[drillKey]) return;
@@ -53,8 +55,8 @@ export const GrammarView: React.FC<GrammarViewProps> = ({
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
             {uiLang === 'si'
-              ? `පාඩම් ${GRAMMAR_TOPICS.length}ක් · පැහැදිලි වගු, සිංහල + ඉංග්‍රීසි පැහැදිලි කිරීම් සහ අභ්‍යාස`
-              : `${GRAMMAR_TOPICS.length} structured A1 & A2 modules with Sinhala + English notes and mini-drills`}
+              ? `පාඩම් ${GRAMMAR_TOPICS.length}ක් · චිත්‍ර, සජීවීකරණ, සිංහල + ඉංග්‍රීසි සටහන් සහ අභ්‍යාස`
+              : `${GRAMMAR_TOPICS.length} structured A1 & A2 modules with illustrations, animations, Sinhala + English notes & drills`}
           </p>
         </div>
 
@@ -167,6 +169,25 @@ export const GrammarView: React.FC<GrammarViewProps> = ({
                 <p className="text-xs sm:text-sm font-bold text-slate-600">
                   {activeTopic.titleEn} · {activeTopic.titleSi}
                 </p>
+              </div>
+
+              {/* Visual Illustration + Lottie-Style Micro-Animation Stage */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-stretch">
+                <div className="relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 h-36">
+                  <img
+                    src={topicIllustration.src}
+                    alt={topicIllustration.alt}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/75 via-slate-950/30 to-transparent px-3 py-2">
+                    <p className="text-[11px] font-black text-white tracking-wide">
+                      {topicIllustration.captionDe}
+                    </p>
+                  </div>
+                </div>
+
+                <GrammarMiniAnimation topicId={activeTopic.id} />
               </div>
 
               {/* Bilingual Explanations */}

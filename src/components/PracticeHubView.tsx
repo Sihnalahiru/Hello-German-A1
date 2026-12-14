@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { IRREGULAR_VERBS } from '../data/irregularVerbsData';
+import { EXAM_PASS_FLASHCARDS_A1, EXAM_PASS_FLASHCARDS_A2 } from '../data/examFlashcardsData';
 import { CurriculumChapter, Level, UiLanguage, VocabCard } from '../types';
 import { AlphabetView } from './AlphabetView';
 import { AudioSpeedButtons } from './AudioControls';
@@ -140,10 +141,17 @@ export const PracticeHubView: React.FC<PracticeHubViewProps> = ({
   const [blitzFinished, setBlitzFinished] = useState(false);
   const [blitzRewardClaimed, setBlitzRewardClaimed] = useState(false);
 
+  const examPassCards = useMemo(
+    () => (level === 'A1' ? EXAM_PASS_FLASHCARDS_A1 : EXAM_PASS_FLASHCARDS_A2),
+    [level]
+  );
+
   const deck = useMemo(() => {
     const raw =
-      selectedChapterId === 'all'
-        ? chapters.flatMap((c) => c.vocab)
+      selectedChapterId === 'exam-pass'
+        ? examPassCards
+        : selectedChapterId === 'all'
+        ? [...examPassCards, ...chapters.flatMap((c) => c.vocab)]
         : chapters.find((c) => c.id === selectedChapterId)?.vocab ?? [];
     if (shuffleSeed === 0) return raw;
     return [...raw].sort((a, b) => {
@@ -151,7 +159,7 @@ export const PracticeHubView: React.FC<PracticeHubViewProps> = ({
       const hb = (b.id.charCodeAt(b.id.length - 1) + shuffleSeed * 13) % 97;
       return ha - hb;
     });
-  }, [chapters, selectedChapterId, shuffleSeed]);
+  }, [chapters, examPassCards, selectedChapterId, shuffleSeed]);
 
   const safeDeckIdx = deck.length > 0 ? Math.min(deckIdx, deck.length - 1) : 0;
   const currentCard = deck[safeDeckIdx] ?? deck[0];
@@ -324,25 +332,52 @@ export const PracticeHubView: React.FC<PracticeHubViewProps> = ({
             transition={{ duration: 0.2 }}
             className="space-y-5 max-w-3xl mx-auto"
           >
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <select
-                value={selectedChapterId}
-                onChange={(e) => {
-                  setSelectedChapterId(e.target.value);
-                  setDeckIdx(0);
-                  setFlipped(false);
-                }}
-                className="w-full sm:w-auto rounded-2xl border-2 border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 min-h-[44px]"
-              >
-                <option value="all">
-                  {level} — All {chapters.reduce((a, c) => a + c.vocab.length, 0)} Cards
-                </option>
-                {chapters.map((ch) => (
-                  <option key={ch.id} value={ch.id}>
-                    Kapitel {ch.order}: {ch.titleDe}
+            <div className="flex flex-wrap items-center justify-between gap-2.5">
+              <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                <select
+                  value={selectedChapterId}
+                  onChange={(e) => {
+                    setSelectedChapterId(e.target.value);
+                    setDeckIdx(0);
+                    setFlipped(false);
+                  }}
+                  className="flex-1 sm:flex-none rounded-2xl border-2 border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 min-h-[44px]"
+                >
+                  <option value="all">
+                    {level} — All {examPassCards.length + chapters.reduce((a, c) => a + c.vocab.length, 0)} Cards
                   </option>
-                ))}
-              </select>
+                  <option value="exam-pass">
+                    Goethe {level} Exam Pass Deck ({examPassCards.length} High-Yield Cards)
+                  </option>
+                  {chapters.map((ch) => (
+                    <option key={ch.id} value={ch.id}>
+                      Kapitel {ch.order}: {ch.titleDe}
+                    </option>
+                  ))}
+                </select>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    playClickSound();
+                    setSelectedChapterId((prev) => (prev === 'exam-pass' ? 'all' : 'exam-pass'));
+                    setDeckIdx(0);
+                    setFlipped(false);
+                  }}
+                  className={`rounded-2xl border-2 border-b-4 px-3.5 py-2 text-xs font-black transition-all cursor-pointer min-h-[44px] inline-flex items-center gap-1.5 ${
+                    selectedChapterId === 'exam-pass'
+                      ? 'border-[#091A2B] bg-[#0F2942] text-amber-300'
+                      : 'border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100'
+                  }`}
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>
+                    {uiLang === 'si'
+                      ? `විභාග සමත් වචන (${examPassCards.length})`
+                      : `Exam Pass Deck (${examPassCards.length})`}
+                  </span>
+                </button>
+              </div>
 
               <div className="flex items-center justify-between sm:justify-end gap-3 w-full sm:w-auto">
                 <span className="text-xs font-black font-mono-nums text-slate-600">
@@ -379,7 +414,14 @@ export const PracticeHubView: React.FC<PracticeHubViewProps> = ({
                 <div className="backface-hidden absolute inset-0 rounded-3xl border-2 border-b-8 border-slate-200 bg-white p-5 sm:p-8 flex flex-col justify-between shadow-xs">
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div className="flex items-center gap-4">
-                      <VocabGraphic visualTag={currentCard.visualTag} alt={currentCard.de} size="lg" />
+                      <motion.div
+                        key={currentCard.id}
+                        initial={{ scale: 0.88, rotate: -3 }}
+                        animate={{ scale: 1, rotate: 0 }}
+                        transition={{ type: 'spring', stiffness: 320, damping: 18 }}
+                      >
+                        <VocabGraphic visualTag={currentCard.visualTag} alt={currentCard.de} size="lg" />
+                      </motion.div>
                       <div>
                         {currentCard.article && (
                           <span

@@ -1,4 +1,5 @@
 import { ExamDialogueLine } from '../types';
+import { playSoftBellFallback, unlockAudioEngine } from './soundEffects';
 
 export interface SpeakOptions {
   rate?: number;
@@ -7,56 +8,154 @@ export interface SpeakOptions {
   onEnd?: () => void;
 }
 
-let dialogueCancelled = false;
+let speechSessionToken = 0;
+let cachedVoices: SpeechSynthesisVoice[] = [];
+// Keep strong reference to active utterances so Chrome/Android GC never drops onend
+let activeUtteranceRef: SpeechSynthesisUtterance | null = null;
+let pendingTimerId: number | null = null;
+let watchdogTimerId: number | null = null;
 
-export function stopGermanSpeech(): void {
-  dialogueCancelled = true;
-  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
+function clearTimers(): void {
+  if (typeof window === 'undefined') return;
+  if (pendingTimerId !== null) {
+    window.clearTimeout(pendingTimerId);
+    pendingTimerId = null;
   }
+  if (watchdogTimerId !== null) {
+    window.clearTimeout(watchdogTimerId);
+    watchdogTimerId = null;
+  }
+}
+
+function refreshVoices(): SpeechSynthesisVoice[] {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return [];
+  const all = window.speechSynthesis.getVoices();
+  if (all.length > 0) {
+    cachedVoices = all;
+  }
+  return cachedVoices;
+}
+
+if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+  refreshVoices();
+  window.speechSynthesis.addEventListener?.('voiceschanged', refreshVoices);
 }
 
 function getGermanVoices(): SpeechSynthesisVoice[] {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return [];
-  return window.speechSynthesis
-    .getVoices()
-    .filter((v) => v.lang.toLowerCase().startsWith('de'));
+  const voices = refreshVoices();
+  return voices.filter((v) => v.lang.toLowerCase().startsWith('de'));
 }
 
-export function speakGerman(text: string, options: SpeakOptions = {}): void {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-    options.onEnd?.();
-    return;
-  }
-
-  dialogueCancelled = false;
-  window.speechSynthesis.cancel();
-
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = 'de-DE';
-  utterance.rate = options.rate ?? 0.95;
-  utterance.pitch = options.pitch ?? 1.0;
-
+function pickBestGermanVoice(preferSecondary = false): SpeechSynthesisVoice | undefined {
   const voices = getGermanVoices();
-  const preferred =
+  if (voices.length === 0) return undefined;
+  if (preferSecondary && voices.length > 1) {
+    return voices[1];
+  }
+  return (
     voices.find(
       (v) =>
         v.name.includes('Anna') ||
         v.name.includes('Petra') ||
         v.name.includes('Google Deutsch') ||
         v.name.includes('Katja') ||
-        v.name.includes('Hedda')
-    ) || voices[0];
+        v.name.includes('Hedda') ||
+        v.lang.toLowerCase() === 'de-de'
+    ) || voices[0]
+  );
+}
 
-  if (preferred) {
-    utterance.voice = preferred;
+export function stopGermanSpeech(): void {
+  speechSessionToken += 1;
+  clearTimers();
+  activeUtteranceRef = null;
+  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    try {
+      window.speechSynthesis.cancel();
+    } catch {
+      // Ignore browser cancel quirks
+    }
+  }
+}
+
+export function speakGerman(text: string, options: SpeakOptions = {}): void {
+  unlockAudioEngine();
+
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+    playSoftBellFallback();
+    options.onEnd?.();
+    return;
   }
 
-  utterance.onstart = () => options.onStart?.();
-  utterance.onend = () => options.onEnd?.();
-  utterance.onerror = () => options.onEnd?.();
+  const cleanText = text.trim();
+  if (!cleanText) {
+    options.onEnd?.();
+    return;
+  }
 
-  window.speechSynthesis.speak(utterance);
+  speechSessionToken += 1;
+  const myToken = speechSessionToken;
+  clearTimers();
+
+  try {
+    window.speechSynthesis.cancel();
+  } catch {
+    // Ignore cancel errors
+  }
+
+  // Slight delay after cancel() prevents Chrome & Android WebView from swallowing the new utterance
+  pendingTimerId = window.setTimeout(() => {
+    if (myToken !== speechSessionToken) return;
+
+    const utterance = new SpeechSynthesisUtterance(cleanText);
+    activeUtteranceRef = utterance;
+    utterance.lang = 'de-DE';
+    utterance.rate = Math.max(0.5, Math.min(1.5, options.rate ?? 0.95));
+    utterance.pitch = options.pitch ?? 1.0;
+
+    const preferred = pickBestGermanVoice(false);
+    if (preferred) {
+      utterance.voice = preferred;
+    }
+
+    let finished = false;
+    const finishOnce = () => {
+      if (finished) return;
+      finished = true;
+      clearTimers();
+      if (activeUtteranceRef === utterance) {
+        activeUtteranceRef = null;
+      }
+      if (myToken === speechSessionToken) {
+        options.onEnd?.();
+      }
+    };
+
+    utterance.onstart = () => {
+      if (myToken === speechSessionToken) {
+        options.onStart?.();
+      }
+    };
+    utterance.onend = finishOnce;
+    utterance.onerror = () => {
+      playSoftBellFallback();
+      finishOnce();
+    };
+
+    // Safety watchdog so UI never gets stuck in "playing" state if browser misses onend
+    const estimatedMs = Math.max(4000, cleanText.length * 140 + 2500);
+    watchdogTimerId = window.setTimeout(finishOnce, estimatedMs);
+
+    try {
+      window.speechSynthesis.speak(utterance);
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+      }
+    } catch {
+      playSoftBellFallback();
+      finishOnce();
+    }
+  }, 55);
 }
 
 export function speakDialogue(
@@ -67,23 +166,32 @@ export function speakDialogue(
     onComplete?: () => void;
   } = {}
 ): void {
+  unlockAudioEngine();
+
   if (typeof window === 'undefined' || !('speechSynthesis' in window) || lines.length === 0) {
+    playSoftBellFallback();
     options.onComplete?.();
     return;
   }
 
-  window.speechSynthesis.cancel();
-  dialogueCancelled = false;
+  speechSessionToken += 1;
+  const myToken = speechSessionToken;
+  clearTimers();
 
-  const voices = getGermanVoices();
-  const voiceA = voices[0];
-  const voiceB = voices.length > 1 ? voices[1] : voices[0];
+  try {
+    window.speechSynthesis.cancel();
+  } catch {
+    // Ignore
+  }
 
   let idx = 0;
 
   const speakNext = () => {
-    if (dialogueCancelled || idx >= lines.length) {
-      options.onComplete?.();
+    if (myToken !== speechSessionToken || idx >= lines.length) {
+      activeUtteranceRef = null;
+      if (myToken === speechSessionToken) {
+        options.onComplete?.();
+      }
       return;
     }
 
@@ -91,29 +199,42 @@ export function speakDialogue(
     options.onLineStart?.(idx);
 
     const utt = new SpeechSynthesisUtterance(line.text);
+    activeUtteranceRef = utt;
     utt.lang = 'de-DE';
-    utt.rate = options.rate ?? 0.95;
-    utt.pitch = line.speaker === 'A' ? 1.08 : 0.86;
-    if (line.speaker === 'A' && voiceA) utt.voice = voiceA;
-    if (line.speaker === 'B' && voiceB) utt.voice = voiceB;
+    utt.rate = Math.max(0.5, Math.min(1.5, options.rate ?? 0.95));
+    utt.pitch = line.speaker === 'A' ? 1.08 : 0.88;
 
-    utt.onend = () => {
+    const voice = pickBestGermanVoice(line.speaker === 'B');
+    if (voice) {
+      utt.voice = voice;
+    }
+
+    let advanced = false;
+    const advance = () => {
+      if (advanced) return;
+      advanced = true;
+      clearTimers();
       idx += 1;
-      if (!dialogueCancelled) {
-        window.setTimeout(speakNext, 260);
+      if (myToken === speechSessionToken) {
+        pendingTimerId = window.setTimeout(speakNext, 240);
       }
     };
-    utt.onerror = () => {
-      idx += 1;
-      if (!dialogueCancelled) {
-        speakNext();
-      } else {
-        options.onComplete?.();
-      }
-    };
 
-    window.speechSynthesis.speak(utt);
+    utt.onend = advance;
+    utt.onerror = advance;
+
+    const estimatedMs = Math.max(3500, line.text.length * 140 + 2200);
+    watchdogTimerId = window.setTimeout(advance, estimatedMs);
+
+    try {
+      window.speechSynthesis.speak(utt);
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+      }
+    } catch {
+      advance();
+    }
   };
 
-  speakNext();
+  pendingTimerId = window.setTimeout(speakNext, 60);
 }

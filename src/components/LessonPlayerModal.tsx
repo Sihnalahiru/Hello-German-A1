@@ -33,6 +33,7 @@ interface LessonPlayerModalProps {
   onClose: () => void;
   onMarkVocabLearned: (vocabId: string) => void;
   onLoseHeart: () => void;
+  onRefillHearts?: () => void;
   onCompleteQuiz: (chapterId: string, correctCount: number, totalCount: number) => void;
 }
 
@@ -75,6 +76,7 @@ export const LessonPlayerModal: React.FC<LessonPlayerModalProps> = ({
   onClose,
   onMarkVocabLearned,
   onLoseHeart,
+  onRefillHearts,
   onCompleteQuiz,
 }) => {
   const [activeTab, setActiveTab] = useState<ChapterTab>('vocab');
@@ -175,10 +177,27 @@ export const LessonPlayerModal: React.FC<LessonPlayerModalProps> = ({
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            <div className="inline-flex items-center gap-1 rounded-xl border-2 border-rose-200 bg-rose-50 px-2.5 sm:px-3 py-1.5 text-xs font-black text-[#FF4B4B]">
+            <button
+              type="button"
+              onClick={() => {
+                if (hearts < 5 && onRefillHearts) {
+                  playFanfareSound();
+                  onRefillHearts();
+                } else {
+                  playClickSound();
+                }
+              }}
+              title={
+                uiLang === 'si'
+                  ? 'අසීමිත පුහුණුව · හදවත් පුරවා ගැනීමට ඔබන්න'
+                  : 'Unlimited Practice Active · Tap to refill hearts'
+              }
+              className="inline-flex items-center gap-1 rounded-xl border-2 border-rose-200 bg-rose-50 hover:bg-rose-100 px-2.5 sm:px-3 py-1.5 text-xs font-black text-[#FF4B4B] cursor-pointer transition-colors"
+            >
               <Heart className="w-4 h-4 fill-current" />
               <span className="font-mono-nums">{hearts}/5</span>
-            </div>
+              <span className="text-[10px] opacity-80">· ∞</span>
+            </button>
 
             <button
               type="button"
@@ -619,6 +638,28 @@ export const LessonPlayerModal: React.FC<LessonPlayerModalProps> = ({
                         {quizIndex + 1} / {chapter.quizzes.length}
                       </span>
                     </div>
+
+                    {hearts < 5 && (
+                      <div className="rounded-2xl border border-rose-200 bg-rose-50/75 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span className="font-bold text-rose-900">
+                          {uiLang === 'si'
+                            ? '∞ හදවත් අසීමිතයි — බාධාවකින් තොරව දිගටම පුහුණු වන්න!'
+                            : '∞ Unlimited Practice Active — keep learning with zero lockouts!'}
+                        </span>
+                        {onRefillHearts && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              playFanfareSound();
+                              onRefillHearts();
+                            }}
+                            className="rounded-xl bg-white border border-rose-300 px-2.5 py-1 text-[11px] font-black text-[#FF4B4B] hover:bg-rose-100 cursor-pointer"
+                          >
+                            {uiLang === 'si' ? 'හදවත් පුරවන්න (5/5)' : 'Free Refill (5/5)'}
+                          </button>
+                        )}
+                      </div>
+                    )}
 
                     {/* Question Card */}
                     <motion.div

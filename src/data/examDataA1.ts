@@ -918,5 +918,277 @@ export const A1_EXAM_SETS: GoetheExamSet[] = [
         visualTag: 'rain'
       }
     ]
+  },
+
+  // ==================== A1 MODELLTEST 4 ====================
+  {
+    id: 'a1-modelltest-4',
+    level: 'A1',
+    modelltestNumber: 4,
+    titel: 'Goethe-Zertifikat A1 · Start Deutsch 1 — Modelltest 4',
+    untertitel: 'Prüfungstraining Spezial: Wohnen, Gesundheit, Einkaufen & Öffentliche Verkehrsmittel',
+    hoerenMinutes: 20,
+    lesenMinutes: 25,
+    schreibenMinutes: 20,
+    sprechenMinutes: 15,
+    hoerenQuestions: [
+      {
+        id: 'a1m4_h1', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 1', maxPlays: 2,
+        frage: 'Wann kommt der Zug aus Hamburg in Berlin an?',
+        dialogue: [
+          { speaker: 'A', text: 'Entschuldigung, hat der ICE aus Hamburg Verspätung?' },
+          { speaker: 'B', text: 'Ja, leider zehn Minuten. Planmäßig wäre es 14:20 Uhr, er kommt aber erst um 14:30 Uhr auf Gleis 5 an.' }
+        ],
+        options: ['a) Um 14:10 Uhr.', 'b) Um 14:20 Uhr.', 'c) Um 14:30 Uhr.'],
+        correctIndex: 2,
+        erklaerung: 'Der ICE hat 10 Minuten Verspätung und kommt um 14:30 Uhr an.'
+      },
+      {
+        id: 'a1m4_h2', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 2', maxPlays: 2,
+        frage: 'Was soll der Patient in der Apotheke abholen?',
+        dialogue: [
+          { speaker: 'A', text: 'Dr. Weber sagt, ich soll heute noch etwas für meinen Husten kaufen.' },
+          { speaker: 'B', text: 'Hier ist das Rezept für den Hustensaft. Tabletten brauchen Sie nicht.' }
+        ],
+        options: ['a) Hustensaft.', 'b) Kopfschmerztabletten.', 'c) Eine Salbe.'],
+        correctIndex: 0,
+        erklaerung: 'Er bekommt ein Rezept für Hustensaft, nicht für Tabletten.'
+      },
+      {
+        id: 'a1m4_h3', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 3', maxPlays: 2,
+        frage: 'Wie viel kostet die Fahrkarte mit Ermäßigung?',
+        dialogue: [
+          { speaker: 'A', text: 'Eine Tageskarte bitte. Ich bin Student.' },
+          { speaker: 'B', text: 'Normal kostet sie acht Euro, aber mit Studentenausweis zahlen Sie nur fünf Euro fünfzig.' }
+        ],
+        options: ['a) 5,50 €.', 'b) 8,00 €.', 'c) 10,50 €.'],
+        correctIndex: 0,
+        erklaerung: 'Mit Ermäßigung für Studenten kostet die Tageskarte 5,50 Euro.'
+      },
+      {
+        id: 'a1m4_h4', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 4', maxPlays: 2,
+        frage: 'Wo treffen sich Anna und Jonas?',
+        dialogue: [
+          { speaker: 'A', text: 'Warten wir vor dem Kino auf dich?' },
+          { speaker: 'B', text: 'Nein, es regnet draußen. Geht schon in die Bäckerei nebenan, dort trinken wir einen Tee.' }
+        ],
+        options: ['a) Vor dem Kino.', 'b) In der Bäckerei.', 'c) Am Bahnhof.'],
+        correctIndex: 1,
+        erklaerung: 'Wegen des Regens treffen sie sich in der Bäckerei neben dem Kino.'
+      },
+      {
+        id: 'a1m4_h5', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 5', maxPlays: 2,
+        frage: 'Welches Zimmer mietet Herr Perera?',
+        dialogue: [
+          { speaker: 'A', text: 'Möchten Sie das Zimmer zur Straße oder das ruhige Zimmer zum Garten?' },
+          { speaker: 'B', text: 'Ich schlafe gern ruhig, also nehme ich das Zimmer zum Garten, auch wenn es etwas kleiner ist.' }
+        ],
+        options: ['a) Das große Zimmer zur Straße.', 'b) Das ruhige Zimmer zum Garten.', 'c) Eine ganze Wohnung.'],
+        correctIndex: 1,
+        erklaerung: 'Herr Perera wählt das ruhige Zimmer zum Garten.'
+      },
+      {
+        id: 'a1m4_h6', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 6', maxPlays: 2,
+        frage: 'Welchen Tag hat Nadia frei?',
+        dialogue: [
+          { speaker: 'A', text: 'Nadia, arbeiten wir am Samstag zusammen?' },
+          { speaker: 'B', text: 'Am Samstag habe ich leider Dienst bis 18 Uhr, aber am Montag ist mein freier Tag!' }
+        ],
+        options: ['a) Am Samstag.', 'b) Am Sonntag.', 'c) Am Montag.'],
+        correctIndex: 2,
+        erklaerung: 'Am Samstag arbeitet Nadia, aber am Montag hat sie frei.'
+      },
+      {
+        id: 'a1m4_h7', teil: 2, nummerLabel: 'Teil 2 · Aufgabe 7', maxPlays: 1,
+        situation: 'Sie hören eine Durchsage am Hauptbahnhof:',
+        frage: 'Die S-Bahn nach Potsdam fährt heute nicht von Gleis 2, sondern von Gleis 8.',
+        dialogue: [{ speaker: 'A', text: 'Achtung, eine Information für die Fahrgäste der S-Bahn Linie sieben nach Potsdam: Dieser Zug fährt heute abweichend von Gleis acht ab, nicht von Gleis zwei.' }],
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 0,
+        erklaerung: 'Richtig: Abweichende Abfahrt von Gleis 8 statt Gleis 2.'
+      },
+      {
+        id: 'a1m4_h8', teil: 2, nummerLabel: 'Teil 2 · Aufgabe 8', maxPlays: 1,
+        situation: 'Sie sind im Supermarkt:',
+        frage: 'Frisches Obst kostet heute nach 18 Uhr 50 Prozent weniger.',
+        dialogue: [{ speaker: 'A', text: 'Liebe Kundinnen und Kunden, heute zwischen achtzehn und zwanzig Uhr erhalten Sie auf alle Backwaren fünfzig Prozent Rabatt. Obst bleibt zum Normalpreis.' }],
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 1,
+        erklaerung: 'Falsch: Der Rabatt gilt für Backwaren, nicht für Obst.'
+      },
+      {
+        id: 'a1m4_h9', teil: 2, nummerLabel: 'Teil 2 · Aufgabe 9', maxPlays: 1,
+        situation: 'Sie hören eine Ansage im Museum:',
+        frage: 'Im Museums-Café darf man fotografieren.',
+        dialogue: [{ speaker: 'A', text: 'Bitte beachten Sie: In den Ausstellungsräumen ist das Fotografieren streng verboten. Im Café im Erdgeschoss können Sie gern Fotos machen.' }],
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 0,
+        erklaerung: 'Richtig: In den Ausstellungsräumen ist es verboten, im Café erlaubt.'
+      },
+      {
+        id: 'a1m4_h10', teil: 2, nummerLabel: 'Teil 2 · Aufgabe 10', maxPlays: 1,
+        situation: 'Sie hören eine Information am Telefon:',
+        frage: 'Das Bürgeramt ist auch am Samstagnachmittag geöffnet.',
+        dialogue: [{ speaker: 'A', text: 'Willkommen beim Bürgeramt Mitte. Unsere Öffnungszeiten sind Montag bis Freitag von 8 bis 16 Uhr. Am Wochenende bleibt das Amt geschlossen.' }],
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 1,
+        erklaerung: 'Falsch: Am Wochenende bleibt das Bürgeramt geschlossen.'
+      },
+      {
+        id: 'a1m4_h11', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 11', maxPlays: 2,
+        frage: 'Wann soll Tom Frau Müller zurückrufen?',
+        dialogue: [{ speaker: 'B', text: 'Hallo Tom, hier ist Sabine Müller. Ich bin noch bis 17 Uhr im Büro. Ruf mich bitte kurz vor 16:30 Uhr zurück!' }],
+        options: ['a) Nach 17:00 Uhr.', 'b) Kurz vor 16:30 Uhr.', 'c) Erst morgen früh.'],
+        correctIndex: 1,
+        erklaerung: 'Frau Müller bittet um einen Rückruf kurz vor 16:30 Uhr.'
+      },
+      {
+        id: 'a1m4_h12', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 12', maxPlays: 2,
+        frage: 'Warum fällt der Deutschkurs heute aus?',
+        dialogue: [{ speaker: 'A', text: 'Liebe Kursteilnehmer, leider ist unsere Lehrerin Frau Klein heute krank. Der Unterricht fällt aus und wird am Freitag nachgeholt.' }],
+        options: ['a) Der Raum ist kaputt.', 'b) Die Lehrerin ist krank.', 'c) Es ist ein Feiertag.'],
+        correctIndex: 1,
+        erklaerung: 'Der Unterricht fällt aus, weil Frau Klein krank ist.'
+      },
+      {
+        id: 'a1m4_h13', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 13', maxPlays: 2,
+        frage: 'Wie soll Kasun zur neuen Wohnung fahren?',
+        dialogue: [{ speaker: 'B', text: 'Kasun, nimm bitte die Straßenbahn Linie 4 bis zur Haltestelle Rathaus, dann gehst du drei Minuten zu Fuß.' }],
+        options: ['a) Mit der Straßenbahn Linie 4.', 'b) Mit dem Taxi.', 'c) Mit dem Nachtbus.'],
+        correctIndex: 0,
+        erklaerung: 'Er soll die Straßenbahn Linie 4 bis Rathaus nehmen.'
+      },
+      {
+        id: 'a1m4_h14', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 14', maxPlays: 2,
+        frage: 'Was hat Laura im Café vergessen?',
+        dialogue: [{ speaker: 'A', text: 'Hallo Laura, du hast vorhin deinen schwarzen Regenschirm hier am Tisch liegen lassen. Dein Portemonnaie hast du ja dabei.' }],
+        options: ['a) Ihr Portemonnaie.', 'b) Ihren Hausschlüssel.', 'c) Ihren Regenschirm.'],
+        correctIndex: 2,
+        erklaerung: 'Laura hat ihren schwarzen Regenschirm im Café vergessen.'
+      },
+      {
+        id: 'a1m4_h15', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 15', maxPlays: 2,
+        frage: 'Was möchten Max und Lena am Sonntag kochen?',
+        dialogue: [{ speaker: 'B', text: 'Sollen wir Pizza bestellen? Nein, ich habe frische Tomaten und Nudeln gekauft – ich koche heute Spaghetti für uns!' }],
+        options: ['a) Pizza.', 'b) Spaghetti.', 'c) Suppe.'],
+        correctIndex: 1,
+        erklaerung: 'Sie kochen zu Hause Spaghetti mit frischen Tomaten.'
+      }
+    ],
+    lesenQuestions: [
+      {
+        id: 'a1m4_l1', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 1',
+        kontextTitel: 'SMS von Markus',
+        textPassage: 'Hallo Nimal, unser Zug hat heute dreißig Minuten Verspätung! Wir kommen nicht um 15 Uhr, sondern erst um 15:30 Uhr am Hauptbahnhof an. Warte bitte im Café neben Gleis 1 auf uns.',
+        frage: 'Markus kommt heute früher als 15 Uhr am Bahnhof an.',
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 1,
+        erklaerung: 'Wegen 30 Minuten Verspätung kommt der Zug später (um 15:30 Uhr) an.'
+      },
+      {
+        id: 'a1m4_l2', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 2',
+        kontextTitel: 'E-Mail vom Vermieter',
+        textPassage: 'Sehr geehrte Mieter, am Donnerstag zwischen 9 und 12 Uhr wird die Heizung im Haus geprüft. Bitte lassen Sie unsere Techniker in Ihre Wohnung, damit sie kurz alle Heizkörper kontrollieren können.',
+        frage: 'Am Donnerstagvormittag kommt ein Techniker für die Heizung.',
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 0,
+        erklaerung: 'Die Heizungsprüfung findet am Donnerstag von 9 bis 12 Uhr statt.'
+      },
+      {
+        id: 'a1m4_l3', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 3',
+        kontextTitel: 'Einladung zum Deutsch-Café',
+        textPassage: 'Jeden Freitag von 17 bis 19 Uhr treffen wir uns im Stadtteilzentrum zum Deutsch-Café. Hier können Sie kostenlos Kaffee trinken und mit netten Leuten Deutsch sprechen. Keine Anmeldung nötig!',
+        frage: 'Für das Deutsch-Café muss man sich vorher schriftlich anmelden.',
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 1,
+        erklaerung: 'Im Text steht: „Keine Anmeldung nötig!“'
+      },
+      {
+        id: 'a1m4_l4', teil: 2, nummerLabel: 'Teil 2 · Aufgabe 4',
+        kontextTitel: 'Einkaufen & Service',
+        textPassage: 'Website A: www.fahrrad-fit.de — Reparatur für Fahrräder in 24 Stunden, auch samstags geöffnet.',
+        textPassageB: 'Website B: www.buecher-ecke.de — Deutsche Lernbücher für A1 und A2 online bestellen mit kostenloser Lieferung.',
+        frage: 'Ihr Fahrrad ist kaputt und Sie brauchen schnell eine Werkstatt.',
+        options: ['Website A (fahrrad-fit.de)', 'Website B (buecher-ecke.de)'],
+        correctIndex: 0,
+        erklaerung: 'Website A bietet schnelle Fahrradreparatur innerhalb von 24 Stunden.'
+      },
+      {
+        id: 'a1m4_l5', teil: 2, nummerLabel: 'Teil 2 · Aufgabe 5',
+        kontextTitel: 'Wohnen & Nachbarschaft',
+        textPassage: 'Website A: www.nachhilfe-plus.de — Privater Deutschunterricht für Kinder am Nachmittag.',
+        textPassageB: 'Website B: www.wg-gesucht-stadt.de — Möblierte Zimmer in Wohngemeinschaften für Auszubildende und Studenten.',
+        frage: 'Sie suchen ein möbliertes Zimmer in einer Wohngemeinschaft.',
+        options: ['Website A (nachhilfe-plus.de)', 'Website B (wg-gesucht-stadt.de)'],
+        correctIndex: 1,
+        erklaerung: 'Website B vermittelt möblierte WG-Zimmer.'
+      },
+      {
+        id: 'a1m4_l6', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 6',
+        kontextTitel: 'Schild am Parkplatz',
+        textPassage: 'Kundenparkplatz Supermarkt: Parken nur während des Einkaufs maximal 90 Minuten mit Parkscheibe erlaubt.',
+        frage: 'Kunden dürfen hier ihr Auto den ganzen Tag parken.',
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 1,
+        erklaerung: 'Das Parken ist auf maximal 90 Minuten mit Parkscheibe begrenzt.'
+      },
+      {
+        id: 'a1m4_l7', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 7',
+        kontextTitel: 'Hinweis im Schwimmbad',
+        textPassage: 'Eintritt für Kinder unter sechs Jahren frei. Schließfächer funktionieren mit einer 1-Euro-Münze (Pfand).',
+        frage: 'Für ein Schließfach braucht man eine 1-Euro-Münze.',
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 0,
+        erklaerung: 'Die Schließfächer benötigen eine 1-Euro-Münze als Pfand.'
+      }
+    ],
+    schreiben: {
+      teil1Titel: 'Teil 1 · Formular ausfüllen',
+      teil1Kontext: 'Ihre Bekannte Kavindi Fernando (geboren am 08.11.1999, wohnhaft in der Bahnhofstraße 24, 50667 Köln) möchte eine Monatskarte für Bus und Bahn ab dem 01.08. bestellen. Sie zahlt per Banküberweisung.',
+      formFields: [
+        { id: 'f1', label: 'Familienname, Vorname', placeholder: 'Name eingeben', sampleValue: 'Fernando, Kavindi' },
+        { id: 'f2', label: 'Geburtsdatum', placeholder: 'TT.MM.JJJJ', sampleValue: '08.11.1999' },
+        { id: 'f3', label: 'Adresse (Straße, Hausnummer)', placeholder: 'Adresse', sampleValue: 'Bahnhofstraße 24' },
+        { id: 'f4', label: 'Postleitzahl / Ort', placeholder: 'PLZ / Ort', sampleValue: '50667 Köln' },
+        { id: 'f5', label: 'Beginn ab / Zahlungsart', placeholder: 'Datum & Zahlung', sampleValue: '01.08. / Überweisung' },
+      ],
+      teil2Titel: 'Teil 2 · Kurze E-Mail schreiben (ca. 30 Wörter)',
+      teil2Aufgabe: 'Sie sind leider krank und können morgen nicht in den Deutschkurs kommen. Schreiben Sie Ihrer Lehrerin Frau Becker.',
+      teil2Punkte: [
+        'Warum können Sie morgen nicht kommen?',
+        'Wann kommen Sie wieder in den Unterricht?',
+        'Fragen Sie nach den Hausaufgaben.'
+      ],
+      minWords: 25,
+      musterloesung: 'Sehr geehrte Frau Becker,\nleider habe ich heute Fieber und Halsschmerzen und muss zum Arzt gehen. Deshalb kann ich morgen nicht in den Deutschkurs kommen. Am Donnerstag bin ich wieder gesund. Können Sie mir bitte die Hausaufgaben per E-Mail schicken?\nMit freundlichen Grüßen\nKavindi Fernando'
+    },
+    sprechenCards: [
+      {
+        id: 'a1m4_sp1', teil: 1,
+        titel: 'Teil 1 · Sich vorstellen',
+        anweisung: 'Stellen Sie sich kurz vor und nennen Sie auf Nachfrage Ihre Telefonnummer.',
+        stichpunkte: ['Name', 'Alter', 'Land', 'Wohnort', 'Sprachen', 'Beruf', 'Hobbys'],
+        beispielAntwort: 'Guten Tag! Ich heiße Kavindi Fernando, bin 26 Jahre alt und komme aus Sri Lanka. Jetzt wohne ich in Köln und spreche Singhalesisch, Englisch und ein bisschen Deutsch. Ich arbeite als Krankenschwester. In meiner Freizeit koche und lese ich gern.',
+        visualTag: 'greeting'
+      },
+      {
+        id: 'a1m4_sp2', teil: 2,
+        titel: 'Teil 2 · Um Informationen bitten (Thema: Wohnen & Familie)',
+        anweisung: 'Bilden Sie aus dem Stichwort eine passende Frage an Ihre Partnerin / Ihren Partner.',
+        thema: 'Wohnen & Alltag',
+        stichpunkte: ['Wohnung', 'Zimmer', 'Wochenende', 'Frühstück'],
+        beispielAntwort: '„Wie viele Zimmer hat deine Wohnung und was isst du gern zum Frühstück?“ — „Meine Wohnung hat zwei Zimmer und einen Balkon. Zum Frühstück esse ich Brot mit Käse und trinke Tee.“',
+        visualTag: 'home'
+      },
+      {
+        id: 'a1m4_sp3', teil: 3,
+        titel: 'Teil 3 · Bitten formulieren (Gesundheit & Büro)',
+        anweisung: 'Bitten Sie höflich um Hilfe und antworten Sie auf die Bitte Ihres Partners.',
+        thema: 'Termin / Stift / Tür öffnen',
+        stichpunkte: ['Bitte: „Könnten Sie mir bitte einen Stift geben?“', 'Reaktion: „Ja gern, hier bitte!“'],
+        beispielAntwort: '„Entschuldigung, können Sie bitte das Fenster aufmachen? Es ist hier sehr warm.“ — „Ja natürlich, mache ich sofort!“',
+        visualTag: 'health'
+      }
+    ]
   }
 ];

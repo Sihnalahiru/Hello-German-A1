@@ -25,7 +25,8 @@ import { ProfileQuestsView } from './components/ProfileQuestsView';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { FloatingRewardToast, FloatingXpToast } from './components/FloatingXpToast';
-import { isSoundMuted, playClickSound, setSoundMuted } from './utils/soundEffects';
+import { ILLUSTRATIONS } from './assets/illustrations';
+import { isSoundMuted, playClickSound, playFanfareSound, setSoundMuted } from './utils/soundEffects';
 
 export default function App() {
   const {
@@ -185,9 +186,11 @@ export default function App() {
         <div className="space-y-6">
           {/* Brand Logo */}
           <div className="px-2 flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-[#58CC02] border-2 border-b-4 border-[#46A302] flex items-center justify-center text-white font-black text-xl shadow-xs shrink-0">
-              DE
-            </div>
+            <img
+              src={ILLUSTRATIONS.appIconPremium}
+              alt="HelloGerman Crest"
+              className="w-11 h-11 rounded-2xl border-2 border-[#0F2942] object-cover shadow-xs shrink-0"
+            />
             <div>
               <p className="text-lg font-black tracking-tight text-slate-900 leading-none">
                 HelloGerman
@@ -250,9 +253,17 @@ export default function App() {
 
       {/* Main Content Area */}
       <div className="flex-1 md:pl-64 lg:pl-72 flex flex-col min-h-screen pb-24 md:pb-6">
-        {/* Top Gamified Status Bar */}
-        <header className="sticky top-0 z-20 bg-white/95 backdrop-blur-xs border-b-2 border-slate-200 px-3 sm:px-6 py-2.5 sm:py-3">
-          <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        {/* Top Gamified Status Bar with Schwarz-Rot-Gold Accent */}
+        <header className="sticky top-0 z-20 bg-white/95 backdrop-blur-xs border-b-2 border-slate-200">
+          <div
+            aria-hidden="true"
+            className="h-1 w-full grid grid-cols-3"
+          >
+            <span className="bg-[#111827]" />
+            <span className="bg-[#DD0000]" />
+            <span className="bg-[#FFCE00]" />
+          </div>
+          <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 px-3 sm:px-6 py-2.5 sm:py-3">
             {/* Left: Level Switcher + Language Toggle (Hidden inside strict German Exam Mode) */}
             <div className="flex items-center gap-1.5 sm:gap-2">
               {!isGermanImmersion ? (
@@ -345,13 +356,35 @@ export default function App() {
                 <span className="font-mono-nums">{state.gems}</span>
               </div>
 
-              <div
-                title="Hearts"
-                className="inline-flex items-center gap-1 rounded-2xl border-2 border-rose-200 bg-rose-50 px-2.5 sm:px-3 py-1.5 text-xs font-black text-[#FF4B4B]"
+              <button
+                type="button"
+                onClick={() => {
+                  if (state.hearts < 5) {
+                    playFanfareSound();
+                    refillHearts(0);
+                    pushToast(
+                      state.uiLang === 'si' ? 'හදවත් 5/5 පිරුණා! ∞' : '5/5 Hearts Restored · ∞',
+                      'heart'
+                    );
+                  } else {
+                    playClickSound();
+                    pushToast(
+                      state.uiLang === 'si' ? 'අසීමිත පුහුණුව සක්‍රීයයි ∞' : 'Unlimited Practice Active ∞',
+                      'heart'
+                    );
+                  }
+                }}
+                title={
+                  state.uiLang === 'si'
+                    ? 'හදවත් අසීමිතයි — පුරවා ගැනීමට ඔබන්න'
+                    : 'Unlimited Practice Active · Tap to refill hearts'
+                }
+                className="inline-flex items-center gap-1 rounded-2xl border-2 border-rose-200 bg-rose-50 hover:bg-rose-100 px-2.5 sm:px-3 py-1.5 text-xs font-black text-[#FF4B4B] cursor-pointer transition-colors"
               >
                 <Heart className="w-4 h-4 fill-current" />
                 <span className="font-mono-nums">{state.hearts}/5</span>
-              </div>
+                <span className="text-[10px] font-black opacity-80">· ∞</span>
+              </button>
             </div>
           </div>
         </header>
@@ -459,6 +492,7 @@ export default function App() {
             onClose={() => setActiveChapter(null)}
             onMarkVocabLearned={handleMarkVocab}
             onLoseHeart={handleLoseHeart}
+            onRefillHearts={() => refillHearts(0)}
             onCompleteQuiz={handleCompleteQuiz}
           />
         )}
