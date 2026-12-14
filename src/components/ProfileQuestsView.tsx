@@ -334,6 +334,20 @@ export const ProfileQuestsView: React.FC<ProfileQuestsViewProps> = ({
           </div>
         )}
       </div>
+
+      {/* Offline PWA & GitHub Pages Hosting Note */}
+      <div className="rounded-3xl border-2 border-sky-200 bg-sky-50/70 p-5 text-xs sm:text-sm text-slate-700 space-y-1.5">
+        <p className="font-black text-[#0F2942]">
+          {uiLang === 'si'
+            ? 'PWA & GitHub Pages සැකසුම් සටහන'
+            : 'PWA & GitHub Pages Deployment Note'}
+        </p>
+        <p>
+          {uiLang === 'si'
+            ? 'GitHub Pages හි publish කිරීමේදී Repository Settings → Pages → Source හි "GitHub Actions" තෝරන්න. එවිට සම්පූර්ණ app එක දෝෂයකින් තොරව Mobile සහ Web දෙකෙහිම ක්‍රියාත්මක වේ.'
+            : 'When deploying on GitHub Pages, set Settings → Pages → Build and deployment Source to "GitHub Actions" so the compiled PWA bundle loads cleanly on both mobile and desktop.'}
+        </p>
+      </div>
     </div>
   );
 };

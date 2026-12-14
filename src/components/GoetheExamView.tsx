@@ -17,7 +17,7 @@ import {
   Volume2,
   XCircle,
 } from 'lucide-react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   GOETHE_EXAM_SETS,
   getLocalExamAudioUrl,
@@ -670,391 +670,403 @@ export const GoetheExamView: React.FC<GoetheExamViewProps> = ({
         }
       />
 
-      {/* ==================== MODUL 1: HÖREN ==================== */}
-      {activeModule === 'hoeren' && (
-        <div className="space-y-4">
-          {activeExam.hoerenQuestions.map((q) => {
-            const usedPlays = hoerenPlays[q.id] ?? 0;
-            const remaining = Math.max(0, q.maxPlays - usedPlays);
-            const isPlaying = playingQuestionId === q.id;
-            const selectedIdx = hoerenAnswers[q.id];
+      {/* ==================== MODUL 1-4 INHALT ==================== */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={activeModule}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.2 }}
+          className="space-y-4"
+        >
+          {/* ==================== MODUL 1: HÖREN ==================== */}
+          {activeModule === 'hoeren' && (
+            <div className="space-y-4">
+              {activeExam.hoerenQuestions.map((q) => {
+                const usedPlays = hoerenPlays[q.id] ?? 0;
+                const remaining = Math.max(0, q.maxPlays - usedPlays);
+                const isPlaying = playingQuestionId === q.id;
+                const selectedIdx = hoerenAnswers[q.id];
 
-            return (
-              <div
-                key={q.id}
-                className="rounded-3xl border-2 border-slate-200 bg-white p-5 sm:p-6 space-y-4"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <span className="rounded-lg bg-sky-100 text-[#1899D6] px-2.5 py-1 text-xs font-black">
-                      {q.nummerLabel}
-                    </span>
-                    {q.situation && (
-                      <p className="text-xs font-bold text-slate-500 mt-1.5">{q.situation}</p>
-                    )}
-                    <h3 className="text-base sm:text-lg font-black text-slate-900 mt-1">
-                      {q.frage}
-                    </h3>
-                  </div>
+                return (
+                  <div
+                    key={q.id}
+                    className="rounded-3xl border-2 border-slate-200 bg-white p-4 sm:p-6 space-y-4"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div>
+                        <span className="rounded-lg bg-sky-100 text-[#1899D6] px-2.5 py-1 text-xs font-black">
+                          {q.nummerLabel}
+                        </span>
+                        {q.situation && (
+                          <p className="text-xs font-bold text-slate-500 mt-1.5">{q.situation}</p>
+                        )}
+                        <h3 className="text-base sm:text-lg font-black text-slate-900 mt-1">
+                          {q.frage}
+                        </h3>
+                      </div>
 
-                  {/* Strict Play-Limit Audio Player */}
-                  <div className="flex items-center gap-3">
-                    <div className="flex items-center gap-1" aria-hidden="true">
-                      {[0.4, 0.85, 0.55, 0.95, 0.45].map((h, i) => (
-                        <motion.span
-                          key={i}
-                          className={`w-1 rounded-full ${isPlaying ? 'bg-[#1CB0F6]' : 'bg-slate-300'}`}
-                          animate={isPlaying ? { height: [6, 22 * h, 8] } : { height: 8 }}
-                          transition={{ duration: 0.5, repeat: isPlaying ? Infinity : 0, delay: i * 0.08 }}
-                        />
-                      ))}
+                      {/* Strict Play-Limit Audio Player */}
+                      <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-1" aria-hidden="true">
+                          {[0.4, 0.85, 0.55, 0.95, 0.45].map((h, i) => (
+                            <motion.span
+                              key={i}
+                              className={`w-1 rounded-full ${isPlaying ? 'bg-[#1CB0F6]' : 'bg-slate-300'}`}
+                              animate={isPlaying ? { height: [6, 22 * h, 8] } : { height: 8 }}
+                              transition={{ duration: 0.5, repeat: isPlaying ? Infinity : 0, delay: i * 0.08 }}
+                            />
+                          ))}
+                        </div>
+
+                        <button
+                          type="button"
+                          disabled={!isPlaying && remaining === 0}
+                          onClick={() =>
+                            handlePlayHoerenQuestion(q.id, q.maxPlays, q.audioFile, q.dialogue)
+                          }
+                          className={`rounded-2xl border-2 border-b-4 px-4 py-2 text-xs font-black inline-flex items-center gap-2 cursor-pointer min-h-[44px] disabled:opacity-45 ${
+                            isPlaying
+                              ? 'border-rose-500 bg-[#FF4B4B] text-white'
+                              : 'border-[#1899D6] bg-[#1CB0F6] text-white'
+                          }`}
+                        >
+                          {isPlaying ? (
+                            <>
+                              <Square className="w-3.5 h-3.5 fill-current" />
+                              <span>Stopp</span>
+                            </>
+                          ) : (
+                            <>
+                              <Volume2 className="w-4 h-4" />
+                              <span>
+                                {remaining === 0
+                                  ? 'Abgespielt (0× übrig)'
+                                  : `Abspielen (${remaining}× von ${q.maxPlays}×)`}
+                              </span>
+                            </>
+                          )}
+                        </button>
+                      </div>
                     </div>
 
-                    <button
-                      type="button"
-                      disabled={!isPlaying && remaining === 0}
-                      onClick={() =>
-                        handlePlayHoerenQuestion(q.id, q.maxPlays, q.audioFile, q.dialogue)
-                      }
-                      className={`rounded-2xl border-2 border-b-4 px-4 py-2 text-xs font-black inline-flex items-center gap-2 cursor-pointer min-h-[44px] disabled:opacity-45 ${
-                        isPlaying
-                          ? 'border-rose-500 bg-[#FF4B4B] text-white'
-                          : 'border-[#1899D6] bg-[#1CB0F6] text-white'
+                    <div
+                      className={`grid gap-3 ${
+                        q.optionImages && q.optionImages.length > 0
+                          ? 'grid-cols-1 sm:grid-cols-3'
+                          : 'grid-cols-1 sm:grid-cols-2'
                       }`}
                     >
-                      {isPlaying ? (
-                        <>
-                          <Square className="w-3.5 h-3.5 fill-current" />
-                          <span>Stopp</span>
-                        </>
-                      ) : (
-                        <>
-                          <Volume2 className="w-4 h-4" />
-                          <span>
-                            {remaining === 0
-                              ? 'Abgespielt (0× übrig)'
-                              : `Abspielen (${remaining}× von ${q.maxPlays}×)`}
-                          </span>
-                        </>
-                      )}
-                    </button>
+                      {q.options.map((opt, idx) => {
+                        const isPicked = selectedIdx === idx;
+                        const imgFile = q.optionImages?.[idx];
+                        return (
+                          <button
+                            key={opt}
+                            type="button"
+                            onClick={() => {
+                              playClickSound();
+                              setHoerenAnswers((prev) => ({ ...prev, [q.id]: idx }));
+                            }}
+                            className={`text-left rounded-2xl border-2 border-b-4 p-3.5 transition-all cursor-pointer flex flex-col gap-2.5 ${
+                              isPicked
+                                ? 'border-[#1899D6] bg-sky-50 text-[#0F2942]'
+                                : 'border-slate-200 bg-slate-50/70 text-slate-800 hover:bg-slate-100'
+                            }`}
+                          >
+                            {imgFile && (
+                              <div className="w-full h-28 rounded-xl bg-white border border-slate-200 overflow-hidden flex items-center justify-center p-1">
+                                <img
+                                  src={getLocalExamImageUrl(imgFile)}
+                                  alt={opt}
+                                  className="max-h-full max-w-full object-contain"
+                                />
+                              </div>
+                            )}
+                            <span className="text-sm font-extrabold">{opt}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
-                </div>
+                );
+              })}
+            </div>
+          )}
 
-                <div
-                  className={`grid gap-3 ${
-                    q.optionImages && q.optionImages.length > 0
-                      ? 'grid-cols-1 sm:grid-cols-3'
-                      : 'grid-cols-1 sm:grid-cols-2'
-                  }`}
-                >
-                  {q.options.map((opt, idx) => {
-                    const isPicked = selectedIdx === idx;
-                    const imgFile = q.optionImages?.[idx];
-                    return (
-                      <button
-                        key={opt}
-                        type="button"
-                        onClick={() => {
-                          playClickSound();
-                          setHoerenAnswers((prev) => ({ ...prev, [q.id]: idx }));
-                        }}
-                        className={`text-left rounded-2xl border-2 border-b-4 p-3.5 transition-all cursor-pointer flex flex-col gap-2.5 ${
-                          isPicked
-                            ? 'border-[#1899D6] bg-sky-50 text-[#0F2942]'
-                            : 'border-slate-200 bg-slate-50/70 text-slate-800 hover:bg-slate-100'
-                        }`}
-                      >
-                        {imgFile && (
-                          <div className="w-full h-28 rounded-xl bg-white border border-slate-200 overflow-hidden flex items-center justify-center p-1">
-                            <img
-                              src={getLocalExamImageUrl(imgFile)}
-                              alt={opt}
-                              className="max-h-full max-w-full object-contain"
-                            />
-                          </div>
-                        )}
-                        <span className="text-sm font-extrabold">{opt}</span>
-                      </button>
-                    );
-                  })}
+          {/* ==================== MODUL 2: LESEN ==================== */}
+          {activeModule === 'lesen' && (
+            <div className="space-y-4">
+              {activeExam.lesenQuestions.map((q) => {
+                const selectedIdx = lesenAnswers[q.id];
+                return (
+                  <div
+                    key={q.id}
+                    className="rounded-3xl border-2 border-slate-200 bg-white p-4 sm:p-6 space-y-4"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="rounded-lg bg-emerald-100 text-[#46A302] px-2.5 py-1 text-xs font-black">
+                        {q.nummerLabel} · {q.kontextTitel}
+                      </span>
+                    </div>
+
+                    <div className="space-y-2">
+                      <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm font-medium text-slate-800 leading-relaxed">
+                        {q.textPassage}
+                      </div>
+                      {q.textPassageB && (
+                        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm font-medium text-slate-800 leading-relaxed">
+                          {q.textPassageB}
+                        </div>
+                      )}
+                    </div>
+
+                    <p className="text-base font-black text-slate-900">{q.frage}</p>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {q.options.map((opt, idx) => {
+                        const isPicked = selectedIdx === idx;
+                        return (
+                          <button
+                            key={opt}
+                            type="button"
+                            onClick={() => {
+                              playClickSound();
+                              setLesenAnswers((prev) => ({ ...prev, [q.id]: idx }));
+                            }}
+                            className={`text-left rounded-2xl border-2 border-b-4 px-4 py-3 text-sm font-extrabold transition-all cursor-pointer min-h-[48px] ${
+                              isPicked
+                                ? 'border-[#46A302] bg-emerald-50 text-[#347D00]'
+                                : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50'
+                            }`}
+                          >
+                            {opt}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {/* ==================== MODUL 3: SCHREIBEN ==================== */}
+          {activeModule === 'schreiben' && (
+            <div className="space-y-5">
+              {/* Teil 1 Formular / SMS */}
+              <div className="rounded-3xl border-2 border-slate-200 bg-white p-4 sm:p-6 space-y-4">
+                <h3 className="text-lg font-black text-slate-900">
+                  {activeExam.schreiben.teil1Titel}
+                </h3>
+                <p className="text-sm text-slate-700 leading-relaxed rounded-2xl bg-amber-50 border border-amber-200 p-4 font-medium">
+                  {activeExam.schreiben.teil1Kontext}
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  {activeExam.schreiben.formFields.map((field) => (
+                    <div key={field.id} className="space-y-1">
+                      <label className="block text-xs font-black text-slate-700">
+                        {field.label}
+                      </label>
+                      <input
+                        type="text"
+                        value={schreibenForm[field.id] ?? ''}
+                        onChange={(e) =>
+                          setSchreibenForm((prev) => ({ ...prev, [field.id]: e.target.value }))
+                        }
+                        placeholder={field.placeholder}
+                        className="w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:border-[#FF9600] focus:bg-white focus:outline-none min-h-[44px]"
+                      />
+                    </div>
+                  ))}
                 </div>
               </div>
-            );
-          })}
-        </div>
-      )}
 
-      {/* ==================== MODUL 2: LESEN ==================== */}
-      {activeModule === 'lesen' && (
-        <div className="space-y-4">
-          {activeExam.lesenQuestions.map((q) => {
-            const selectedIdx = lesenAnswers[q.id];
-            return (
-              <div
-                key={q.id}
-                className="rounded-3xl border-2 border-slate-200 bg-white p-5 sm:p-6 space-y-4"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-lg bg-emerald-100 text-[#46A302] px-2.5 py-1 text-xs font-black">
-                    {q.nummerLabel} · {q.kontextTitel}
+              {/* Teil 2 E-Mail schreiben + Wortzähler + Musterlösung */}
+              <div className="rounded-3xl border-2 border-slate-200 bg-white p-4 sm:p-6 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-lg font-black text-slate-900">
+                    {activeExam.schreiben.teil2Titel}
+                  </h3>
+                  <span
+                    className={`rounded-xl px-3 py-1 text-xs font-black font-mono-nums ${
+                      countWords(schreibenText) >= activeExam.schreiben.minWords
+                        ? 'bg-emerald-100 text-[#46A302]'
+                        : 'bg-amber-100 text-amber-800'
+                    }`}
+                  >
+                    Wörter: {countWords(schreibenText)} / min. {activeExam.schreiben.minWords}
                   </span>
                 </div>
 
-                <div className="space-y-2">
-                  <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm font-medium text-slate-800 leading-relaxed">
-                    {q.textPassage}
-                  </div>
-                  {q.textPassageB && (
-                    <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm font-medium text-slate-800 leading-relaxed">
-                      {q.textPassageB}
-                    </div>
-                  )}
-                </div>
-
-                <p className="text-base font-black text-slate-900">{q.frage}</p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {q.options.map((opt, idx) => {
-                    const isPicked = selectedIdx === idx;
-                    return (
-                      <button
-                        key={opt}
-                        type="button"
-                        onClick={() => {
-                          playClickSound();
-                          setLesenAnswers((prev) => ({ ...prev, [q.id]: idx }));
-                        }}
-                        className={`text-left rounded-2xl border-2 border-b-4 px-4 py-3 text-sm font-extrabold transition-all cursor-pointer min-h-[48px] ${
-                          isPicked
-                            ? 'border-[#46A302] bg-emerald-50 text-[#347D00]'
-                            : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50'
-                        }`}
-                      >
-                        {opt}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      )}
-
-      {/* ==================== MODUL 3: SCHREIBEN ==================== */}
-      {activeModule === 'schreiben' && (
-        <div className="space-y-5">
-          {/* Teil 1 Formular / SMS */}
-          <div className="rounded-3xl border-2 border-slate-200 bg-white p-5 sm:p-6 space-y-4">
-            <h3 className="text-lg font-black text-slate-900">
-              {activeExam.schreiben.teil1Titel}
-            </h3>
-            <p className="text-sm text-slate-700 leading-relaxed rounded-2xl bg-amber-50 border border-amber-200 p-4 font-medium">
-              {activeExam.schreiben.teil1Kontext}
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              {activeExam.schreiben.formFields.map((field) => (
-                <div key={field.id} className="space-y-1">
-                  <label className="block text-xs font-black text-slate-700">
-                    {field.label}
-                  </label>
-                  <input
-                    type="text"
-                    value={schreibenForm[field.id] ?? ''}
-                    onChange={(e) =>
-                      setSchreibenForm((prev) => ({ ...prev, [field.id]: e.target.value }))
-                    }
-                    placeholder={field.placeholder}
-                    className="w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:border-[#FF9600] focus:bg-white focus:outline-none min-h-[44px]"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Teil 2 E-Mail schreiben + Wortzähler + Musterlösung */}
-          <div className="rounded-3xl border-2 border-slate-200 bg-white p-5 sm:p-6 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-lg font-black text-slate-900">
-                {activeExam.schreiben.teil2Titel}
-              </h3>
-              <span
-                className={`rounded-xl px-3 py-1 text-xs font-black font-mono-nums ${
-                  countWords(schreibenText) >= activeExam.schreiben.minWords
-                    ? 'bg-emerald-100 text-[#46A302]'
-                    : 'bg-amber-100 text-amber-800'
-                }`}
-              >
-                Wörter: {countWords(schreibenText)} / min. {activeExam.schreiben.minWords}
-              </span>
-            </div>
-
-            <p className="text-sm font-bold text-slate-800">{activeExam.schreiben.teil2Aufgabe}</p>
-            <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-700 font-medium">
-              {activeExam.schreiben.teil2Punkte.map((p, i) => (
-                <li key={i}>{p}</li>
-              ))}
-            </ul>
-
-            <textarea
-              rows={6}
-              value={schreibenText}
-              onChange={(e) => setSchreibenText(e.target.value)}
-              placeholder="Schreiben Sie hier Ihren Brief oder Ihre E-Mail auf Deutsch..."
-              className="w-full rounded-2xl border-2 border-slate-200 bg-slate-50 p-4 text-sm font-medium text-slate-900 focus:border-[#FF9600] focus:bg-white focus:outline-none"
-            />
-
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <button
-                type="button"
-                onClick={() => setShowMusterloesung((s) => !s)}
-                className="rounded-xl border-2 border-slate-300 bg-white px-4 py-2 text-xs font-black text-slate-700 hover:bg-slate-50 cursor-pointer min-h-[40px] inline-flex items-center gap-1.5"
-              >
-                <FileText className="w-4 h-4" />
-                <span>{showMusterloesung ? 'Musterlösung verbergen' : 'Musterlösung anzeigen'}</span>
-              </button>
-            </div>
-
-            {showMusterloesung && (
-              <div className="rounded-2xl border-2 border-emerald-200 bg-emerald-50/70 p-4 space-y-2">
-                <p className="text-xs font-black uppercase text-[#46A302]">
-                  Musterlösung (Bewertungsbeispiel)
-                </p>
-                <pre className="whitespace-pre-wrap font-sans text-sm font-medium text-slate-900 leading-relaxed">
-                  {activeExam.schreiben.musterloesung}
-                </pre>
-                <p className="text-xs font-bold text-slate-600 pt-1">
-                  Checkliste: Anrede vorhanden · Alle 3 Leitpunkte beantwortet · Grußformel am Ende.
-                </p>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* ==================== MODUL 4: SPRECHEN ==================== */}
-      {activeModule === 'sprechen' && (
-        <div className="space-y-4">
-          {activeExam.sprechenCards.map((card) => {
-            const isDone = Boolean(sprechenDoneCards[card.id]);
-            const showTip = Boolean(showSprechenBeispiel[card.id]);
-            return (
-              <div
-                key={card.id}
-                className={`rounded-3xl border-2 bg-white p-5 sm:p-6 space-y-4 ${
-                  isDone ? 'border-emerald-300' : 'border-slate-200'
-                }`}
-              >
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div className="flex items-start gap-4">
-                    <VocabGraphic visualTag={card.visualTag ?? 'chat'} alt={card.titel} size="md" />
-                    <div className="space-y-1">
-                      <span className="rounded-lg bg-purple-100 text-purple-700 px-2.5 py-0.5 text-xs font-black">
-                        {card.titel}
-                      </span>
-                      {card.thema && (
-                        <p className="text-sm font-black text-slate-900">Thema: {card.thema}</p>
-                      )}
-                      <p className="text-xs sm:text-sm text-slate-600 font-medium">
-                        {card.anweisung}
-                      </p>
-                    </div>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      speakExaminerMessage(`${card.titel}. ${card.anweisung}`)
-                    }
-                    className="rounded-xl border-2 border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-black text-slate-700 hover:bg-slate-100 cursor-pointer inline-flex items-center gap-1.5 min-h-[40px]"
-                  >
-                    <Volume2 className="w-4 h-4 text-[#1CB0F6]" />
-                    <span>Aufgabe anhören</span>
-                  </button>
-                </div>
-
-                <div className="flex flex-wrap gap-2">
-                  {card.stichpunkte.map((pt) => (
-                    <span
-                      key={pt}
-                      className="rounded-xl border-2 border-slate-200 bg-slate-50 px-3.5 py-2 text-xs sm:text-sm font-extrabold text-slate-800"
-                    >
-                      {pt}
-                    </span>
+                <p className="text-sm font-bold text-slate-800">{activeExam.schreiben.teil2Aufgabe}</p>
+                <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-700 font-medium">
+                  {activeExam.schreiben.teil2Punkte.map((p, i) => (
+                    <li key={i}>{p}</li>
                   ))}
-                </div>
+                </ul>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
-                  <div className="flex flex-wrap gap-2">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setShowSprechenBeispiel((prev) => ({
-                          ...prev,
-                          [card.id]: !prev[card.id],
-                        }))
-                      }
-                      className="rounded-xl border-2 border-slate-200 bg-white px-4 py-2 text-xs font-extrabold text-slate-700 hover:bg-slate-50 cursor-pointer min-h-[40px]"
-                    >
-                      {showTip ? 'Beispiel ausblenden' : 'Beispielantwort anzeigen'}
-                    </button>
-                    {showTip && (
-                      <button
-                        type="button"
-                        onClick={() => speakGerman(card.beispielAntwort, { rate: 0.9 })}
-                        className="rounded-xl border-2 border-sky-200 bg-sky-50 px-3.5 py-2 text-xs font-extrabold text-[#1899D6] cursor-pointer inline-flex items-center gap-1.5 min-h-[40px]"
-                      >
-                        <Volume2 className="w-3.5 h-3.5" />
-                        <span>Vorlesen</span>
-                      </button>
-                    )}
-                  </div>
+                <textarea
+                  rows={6}
+                  value={schreibenText}
+                  onChange={(e) => setSchreibenText(e.target.value)}
+                  placeholder="Schreiben Sie hier Ihren Brief oder Ihre E-Mail auf Deutsch..."
+                  className="w-full rounded-2xl border-2 border-slate-200 bg-slate-50 p-4 text-sm font-medium text-slate-900 focus:border-[#FF9600] focus:bg-white focus:outline-none"
+                />
 
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <button
                     type="button"
-                    onClick={() => {
-                      playClickSound();
-                      setSprechenDoneCards((prev) => ({
-                        ...prev,
-                        [card.id]: !prev[card.id],
-                      }));
-                    }}
-                    className={`rounded-2xl border-2 border-b-4 px-4 py-2 text-xs font-black cursor-pointer min-h-[42px] inline-flex items-center gap-1.5 ${
-                      isDone
-                        ? 'border-[#46A302] bg-[#58CC02] text-white'
-                        : 'border-slate-300 bg-slate-50 text-slate-700 hover:bg-slate-100'
-                    }`}
+                    onClick={() => setShowMusterloesung((s) => !s)}
+                    className="rounded-xl border-2 border-slate-300 bg-white px-4 py-2 text-xs font-black text-slate-700 hover:bg-slate-50 cursor-pointer min-h-[40px] inline-flex items-center gap-1.5"
                   >
-                    <CheckCircle2 className="w-4 h-4" />
-                    <span>{isDone ? 'Gesprochen ✓' : 'Als gesprochen markieren'}</span>
+                    <FileText className="w-4 h-4" />
+                    <span>{showMusterloesung ? 'Musterlösung verbergen' : 'Musterlösung anzeigen'}</span>
                   </button>
                 </div>
 
-                {showTip && (
-                  <div className="rounded-2xl border border-purple-200 bg-purple-50/60 p-4 text-sm font-medium text-slate-800">
-                    „{card.beispielAntwort}“
+                {showMusterloesung && (
+                  <div className="rounded-2xl border-2 border-emerald-200 bg-emerald-50/70 p-4 space-y-2">
+                    <p className="text-xs font-black uppercase text-[#46A302]">
+                      Musterlösung (Bewertungsbeispiel)
+                    </p>
+                    <pre className="whitespace-pre-wrap font-sans text-sm font-medium text-slate-900 leading-relaxed">
+                      {activeExam.schreiben.musterloesung}
+                    </pre>
+                    <p className="text-xs font-bold text-slate-600 pt-1">
+                      Checkliste: Anrede vorhanden · Alle 3 Leitpunkte beantwortet · Grußformel am Ende.
+                    </p>
                   </div>
                 )}
               </div>
-            );
-          })}
-        </div>
-      )}
+            </div>
+          )}
+
+          {/* ==================== MODUL 4: SPRECHEN ==================== */}
+          {activeModule === 'sprechen' && (
+            <div className="space-y-4">
+              {activeExam.sprechenCards.map((card) => {
+                const isDone = Boolean(sprechenDoneCards[card.id]);
+                const showTip = Boolean(showSprechenBeispiel[card.id]);
+                return (
+                  <div
+                    key={card.id}
+                    className={`rounded-3xl border-2 bg-white p-4 sm:p-6 space-y-4 ${
+                      isDone ? 'border-emerald-300' : 'border-slate-200'
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-4">
+                      <div className="flex items-start gap-4">
+                        <VocabGraphic visualTag={card.visualTag ?? 'chat'} alt={card.titel} size="md" />
+                        <div className="space-y-1">
+                          <span className="rounded-lg bg-purple-100 text-purple-700 px-2.5 py-0.5 text-xs font-black">
+                            {card.titel}
+                          </span>
+                          {card.thema && (
+                            <p className="text-sm font-black text-slate-900">Thema: {card.thema}</p>
+                          )}
+                          <p className="text-xs sm:text-sm text-slate-600 font-medium">
+                            {card.anweisung}
+                          </p>
+                        </div>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          speakExaminerMessage(`${card.titel}. ${card.anweisung}`)
+                        }
+                        className="rounded-xl border-2 border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-black text-slate-700 hover:bg-slate-100 cursor-pointer inline-flex items-center gap-1.5 min-h-[40px]"
+                      >
+                        <Volume2 className="w-4 h-4 text-[#1CB0F6]" />
+                        <span>Aufgabe anhören</span>
+                      </button>
+                    </div>
+
+                    <div className="flex flex-wrap gap-2">
+                      {card.stichpunkte.map((pt) => (
+                        <span
+                          key={pt}
+                          className="rounded-xl border-2 border-slate-200 bg-slate-50 px-3.5 py-2 text-xs sm:text-sm font-extrabold text-slate-800"
+                        >
+                          {pt}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+                      <div className="flex flex-wrap gap-2">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setShowSprechenBeispiel((prev) => ({
+                              ...prev,
+                              [card.id]: !prev[card.id],
+                            }))
+                          }
+                          className="rounded-xl border-2 border-slate-200 bg-white px-4 py-2 text-xs font-extrabold text-slate-700 hover:bg-slate-50 cursor-pointer min-h-[40px]"
+                        >
+                          {showTip ? 'Beispiel ausblenden' : 'Beispielantwort anzeigen'}
+                        </button>
+                        {showTip && (
+                          <button
+                            type="button"
+                            onClick={() => speakGerman(card.beispielAntwort, { rate: 0.9 })}
+                            className="rounded-xl border-2 border-sky-200 bg-sky-50 px-3.5 py-2 text-xs font-extrabold text-[#1899D6] cursor-pointer inline-flex items-center gap-1.5 min-h-[40px]"
+                          >
+                            <Volume2 className="w-3.5 h-3.5" />
+                            <span>Vorlesen</span>
+                          </button>
+                        )}
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          playClickSound();
+                          setSprechenDoneCards((prev) => ({
+                            ...prev,
+                            [card.id]: !prev[card.id],
+                          }));
+                        }}
+                        className={`rounded-2xl border-2 border-b-4 px-4 py-2 text-xs font-black cursor-pointer min-h-[42px] inline-flex items-center gap-1.5 ${
+                          isDone
+                            ? 'border-[#46A302] bg-[#58CC02] text-white'
+                            : 'border-slate-300 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                        }`}
+                      >
+                        <CheckCircle2 className="w-4 h-4" />
+                        <span>{isDone ? 'Gesprochen ✓' : 'Als gesprochen markieren'}</span>
+                      </button>
+                    </div>
+
+                    {showTip && (
+                      <div className="rounded-2xl border border-purple-200 bg-purple-50/60 p-4 text-sm font-medium text-slate-800">
+                        „{card.beispielAntwort}“
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </motion.div>
+      </AnimatePresence>
 
       {/* Bottom Module Progression Footer (100% Deutsch) */}
-      <div className="rounded-3xl border-2 border-slate-200 bg-white p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+      <div className="rounded-3xl border-2 border-slate-200 bg-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <span className="text-xs font-bold text-slate-500">
           Alle Antworten werden automatisch für das Zertifikat gespeichert.
         </span>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
           {nextModule ? (
             <button
               type="button"
               onClick={() => switchModule(nextModule)}
-              className="rounded-2xl border-2 border-b-4 border-[#1899D6] bg-[#1CB0F6] px-6 py-3 text-sm font-black text-white hover:brightness-105 cursor-pointer min-h-[46px] inline-flex items-center gap-2"
+              className="rounded-2xl border-2 border-b-4 border-[#1899D6] bg-[#1CB0F6] px-5 py-3 text-sm font-black text-white hover:brightness-105 cursor-pointer min-h-[46px] inline-flex items-center justify-center gap-2"
             >
               <span>Weiter zu {MODULE_TITLES[nextModule]}</span>
               <ArrowRight className="w-4 h-4" />
@@ -1064,7 +1076,7 @@ export const GoetheExamView: React.FC<GoetheExamViewProps> = ({
           <button
             type="button"
             onClick={finishExam}
-            className="rounded-2xl border-2 border-b-4 border-[#46A302] bg-[#58CC02] px-6 py-3 text-sm font-black text-white hover:brightness-105 cursor-pointer min-h-[46px] inline-flex items-center gap-2"
+            className="rounded-2xl border-2 border-b-4 border-[#46A302] bg-[#58CC02] px-5 py-3 text-sm font-black text-white hover:brightness-105 cursor-pointer min-h-[46px] inline-flex items-center justify-center gap-2"
           >
             <Award className="w-4 h-4" />
             <span>Prüfung abgeben & auswerten</span>

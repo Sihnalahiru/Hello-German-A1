@@ -642,5 +642,281 @@ export const A1_EXAM_SETS: GoetheExamSet[] = [
         visualTag: 'train'
       }
     ]
+  },
+
+  // ==================== A1 MODELLTEST 3 ====================
+  {
+    id: 'a1-modelltest-3',
+    level: 'A1',
+    modelltestNumber: 3,
+    titel: 'Goethe-Zertifikat A1 · Start Deutsch 1 — Modelltest 3',
+    untertitel: 'Zusätzlicher Intensiv-Test: Freizeit, Arzt, Wohnen & Reisen',
+    hoerenMinutes: 20,
+    lesenMinutes: 25,
+    schreibenMinutes: 20,
+    sprechenMinutes: 15,
+    hoerenQuestions: [
+      {
+        id: 'a1m3_h1', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 1', maxPlays: 2,
+        frage: 'Wann hat die Arztpraxis am Mittwoch geöffnet?',
+        dialogue: [
+          { speaker: 'A', text: 'Praxis Dr. Hoffmann, guten Tag. Kann ich am Mittwochnachmittag kommen?' },
+          { speaker: 'B', text: 'Am Mittwochnachmittag haben wir geschlossen. Wir sind nur vormittags von 8 bis 12 Uhr für Sie da.' }
+        ],
+        options: ['a) Von 8 bis 12 Uhr.', 'b) Von 14 bis 18 Uhr.', 'c) Den ganzen Tag.'],
+        correctIndex: 0,
+        erklaerung: 'Am Mittwoch ist die Praxis nur vormittags von 8 bis 12 Uhr geöffnet.'
+      },
+      {
+        id: 'a1m3_h2', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 2', maxPlays: 2,
+        frage: 'Welche Farbe hat die neue Jacke?',
+        dialogue: [
+          { speaker: 'A', text: 'Schau mal, ich habe eine neue Winterjacke gekauft!' },
+          { speaker: 'B', text: 'Oh, schön! Ist sie schwarz wie deine alte?' },
+          { speaker: 'A', text: 'Nein, heute wollte ich einmal Grün nehmen.' }
+        ],
+        options: ['a) Schwarz.', 'b) Blau.', 'c) Grün.'],
+        correctIndex: 2,
+        erklaerung: 'Sie hat diesmal eine grüne Jacke gekauft.'
+      },
+      {
+        id: 'a1m3_h3', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 3', maxPlays: 2,
+        frage: 'Wie fährt Familie Becker in den Urlaub?',
+        dialogue: [
+          { speaker: 'A', text: 'Fliegt ihr im August nach Österreich?' },
+          { speaker: 'B', text: 'Nein, das Flugzeug ist zu teuer. Mit dem Auto fahren wir auch nicht gern – wir nehmen den Nachtzug.' }
+        ],
+        options: ['a) Mit dem Flugzeug.', 'b) Mit dem Zug.', 'c) Mit dem Auto.'],
+        correctIndex: 1,
+        erklaerung: 'Familie Becker fährt mit dem Nachtzug nach Österreich.'
+      },
+      {
+        id: 'a1m3_h4', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 4', maxPlays: 2,
+        frage: 'Was kauft der Mann in der Bäckerei?',
+        dialogue: [
+          { speaker: 'A', text: 'Guten Morgen! Ein Weißbrot und zwei Käsebrötchen bitte.' },
+          { speaker: 'B', text: 'Weißbrot ist heute leider aus, aber wir haben noch frisches Vollkornbrot.' },
+          { speaker: 'A', text: 'Okay, dann nehme ich das Vollkornbrot und zwei Käsebrötchen.' }
+        ],
+        options: ['a) Weißbrot und Kuchen.', 'b) Vollkornbrot und Käsebrötchen.', 'c) Nur Kaffee.'],
+        correctIndex: 1,
+        erklaerung: 'Er kauft Vollkornbrot und zwei Käsebrötchen.'
+      },
+      {
+        id: 'a1m3_h5', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 5', maxPlays: 2,
+        frage: 'Wie viel kostet das Wörterbuch?',
+        dialogue: [
+          { speaker: 'A', text: 'Entschuldigung, wie teuer ist dieses Deutsch-Wörterbuch?' },
+          { speaker: 'B', text: 'Das kleine kostet zwölf Euro fünfzig, das große zwanzig Euro.' },
+          { speaker: 'A', text: 'Ich nehme das kleine für unterwegs.' }
+        ],
+        options: ['a) 12,50 €.', 'b) 20,00 €.', 'c) 22,50 €.'],
+        correctIndex: 0,
+        erklaerung: 'Er kauft das kleine Wörterbuch für 12,50 Euro.'
+      },
+      {
+        id: 'a1m3_h6', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 6', maxPlays: 2,
+        frage: 'Wann fängt das Konzert an?',
+        dialogue: [
+          { speaker: 'A', text: 'Der Einlass ins Konzert ist schon um 19:00 Uhr.' },
+          { speaker: 'B', text: 'Und wann spielt die Band?' },
+          { speaker: 'A', text: 'Das Konzert beginnt genau um 20:15 Uhr.' }
+        ],
+        options: ['a) Um 19:00 Uhr.', 'b) Um 20:00 Uhr.', 'c) Um 20:15 Uhr.'],
+        correctIndex: 2,
+        erklaerung: 'Einlass ist um 19:00 Uhr, aber das Konzert beginnt um 20:15 Uhr.'
+      },
+      {
+        id: 'a1m3_h7', teil: 2, nummerLabel: 'Teil 2 · Aufgabe 7', maxPlays: 1,
+        situation: 'Sie sind auf dem Bahnhof und hören diese Durchsage:',
+        frage: 'Der Speisewagen befindet sich in der Mitte des Zuges.',
+        dialogue: [{ speaker: 'A', text: 'Willkommen im ICE nach München. Kalte Getränke und warme Speisen erhalten Sie in unserem Bordrestaurant im Wagen sechs in der Zugmitte.' }],
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 0,
+        erklaerung: 'Richtig: Das Bordrestaurant liegt in Wagen 6 in der Zugmitte.'
+      },
+      {
+        id: 'a1m3_h8', teil: 2, nummerLabel: 'Teil 2 · Aufgabe 8', maxPlays: 1,
+        situation: 'Sie sind im Einkaufszentrum:',
+        frage: 'Ein kleines Kind sucht seine Eltern an der Kasse 4.',
+        dialogue: [{ speaker: 'A', text: 'Eine Durchsage für Frau Sommer: Ihr kleiner Sohn Tim wartet an der Information im Erdgeschoss auf Sie. Bitte kommen Sie zur Information.' }],
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 1,
+        erklaerung: 'Falsch: Tim wartet an der Information im Erdgeschoss, nicht an Kasse 4.'
+      },
+      {
+        id: 'a1m3_h9', teil: 2, nummerLabel: 'Teil 2 · Aufgabe 9', maxPlays: 1,
+        situation: 'Sie hören eine Ansage im Möbelhaus:',
+        frage: 'Das Restaurant schließt um 19:30 Uhr.',
+        dialogue: [{ speaker: 'A', text: 'Liebe Gäste, unser Möbelhaus schließt um 20 Uhr. Unser Kundenrestaurant beendet seinen Service bereits um 19 Uhr 30.' }],
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 0,
+        erklaerung: 'Richtig: Das Restaurant schließt um 19:30 Uhr.'
+      },
+      {
+        id: 'a1m3_h10', teil: 2, nummerLabel: 'Teil 2 · Aufgabe 10', maxPlays: 1,
+        situation: 'Sie sind am Flughafen:',
+        frage: 'Die Passagiere nach Zürich sollen zum Ausgang A12 gehen.',
+        dialogue: [{ speaker: 'A', text: 'Letzter Aufruf für alle Fluggäste nach Zürich! Bitte gehen Sie sofort zu Ausgang B12, Ihre Maschine ist abflugbereit.' }],
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 1,
+        erklaerung: 'Falsch: Der richtige Ausgang ist B12, nicht A12.'
+      },
+      {
+        id: 'a1m3_h11', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 11', maxPlays: 2,
+        frage: 'Wie heißt das Hotel?',
+        dialogue: [{ speaker: 'B', text: 'Hallo Maria, wir haben dein Zimmer im Hotel „Sonnenblick“ gebucht, direkt am See.' }],
+        options: ['a) Hotel Seeblick', 'b) Hotel Sonnenblick', 'c) Hotel Bergblick'],
+        correctIndex: 1,
+        erklaerung: 'Das gebuchte Hotel heißt „Sonnenblick“.'
+      },
+      {
+        id: 'a1m3_h12', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 12', maxPlays: 2,
+        frage: 'Was muss Lisa mitbringen?',
+        dialogue: [{ speaker: 'A', text: 'Hallo Lisa, hier ist Tim. Für unseren Deutschkurs am Montag musst du deinen Reisepass zur Anmeldung mitbringen. Geld brauchst du noch nicht.' }],
+        options: ['a) Ihren Reisepass.', 'b) Viel Bargeld.', 'c) Ein Notebook.'],
+        correctIndex: 0,
+        erklaerung: 'Tim sagt, Lisa muss ihren Reisepass mitbringen.'
+      },
+      {
+        id: 'a1m3_h13', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 13', maxPlays: 2,
+        frage: 'Wo hat Peter seinen Schlüssel gefunden?',
+        dialogue: [{ speaker: 'B', text: 'Entwarnung, Mama! Mein Haustürschlüssel war nicht im Auto, sondern in meiner Jackentasche!' }],
+        options: ['a) Im Auto.', 'b) Auf dem Tisch.', 'c) In der Jackentasche.'],
+        correctIndex: 2,
+        erklaerung: 'Der Schlüssel war in seiner Jackentasche.'
+      },
+      {
+        id: 'a1m3_h14', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 14', maxPlays: 2,
+        frage: 'Wie alt wird Oma heute?',
+        dialogue: [{ speaker: 'A', text: 'Alles Gute zum achtzigsten Geburtstag, liebe Oma! Achtzig Jahre, das feiern wir groß!' }],
+        options: ['a) 70 Jahre.', 'b) 80 Jahre.', 'c) 88 Jahre.'],
+        correctIndex: 1,
+        erklaerung: 'Die Oma feiert heute ihren 80. Geburtstag.'
+      },
+      {
+        id: 'a1m3_h15', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 15', maxPlays: 2,
+        frage: 'Was macht Sandra am Samstagvormittag?',
+        dialogue: [{ speaker: 'B', text: 'Am Samstagvormittag muss ich leider meine Wohnung putzen. Aber ab 14 Uhr habe ich frei für einen Kaffee!' }],
+        options: ['a) Sie geht einkaufen.', 'b) Sie putzt ihre Wohnung.', 'c) Sie besucht ein Museum.'],
+        correctIndex: 1,
+        erklaerung: 'Am Samstagvormittag putzt Sandra ihre Wohnung.'
+      }
+    ],
+    lesenQuestions: [
+      {
+        id: 'a1m3_l1', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 1',
+        kontextTitel: 'E-Mail von Leon',
+        textPassage: 'Liebe Katrin, am Sonntag scheint endlich die Sonne! Ich möchte mit meinem Hund im Stadtpark spazieren gehen. Kommst du um 11 Uhr mit? Danach können wir zusammen ein Eis essen. Viele Grüße, Leon.',
+        frage: 'Leon möchte am Sonntag mit Katrin ins Schwimmbad gehen.',
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 1,
+        erklaerung: 'Leon möchte im Stadtpark spazieren gehen und anschließend ein Eis essen.'
+      },
+      {
+        id: 'a1m3_l2', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 2',
+        kontextTitel: 'Nachricht von der Chefin',
+        textPassage: 'Liebe Mitarbeiter, nächste Woche bekommen wir neue Computer fürs Büro. Deshalb arbeiten wir am Montagvormittag alle von zu Hause (Homeoffice). Ab Dienstag läuft im Büro alles wieder normal.',
+        frage: 'Am Montagmorgen müssen alle Mitarbeiter ins Büro kommen.',
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 1,
+        erklaerung: 'Am Montagvormittag arbeiten alle von zu Hause.'
+      },
+      {
+        id: 'a1m3_l3', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 3',
+        kontextTitel: 'Einladung zum Sommerfest',
+        textPassage: 'Hallo zusammen, am 20. Juli ab 16 Uhr feiern wir im Garten unserer Sprachschule unser Sommerfest. Es gibt Musik, Getränke und Kuchen. Eintritt frei!',
+        frage: 'Der Besuch des Sommerfests kostet kein Geld.',
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 0,
+        erklaerung: 'Im Text steht: „Eintritt frei!“'
+      },
+      {
+        id: 'a1m3_l4', teil: 2, nummerLabel: 'Teil 2 · Aufgabe 4',
+        kontextTitel: 'Wohnung oder Hotel?',
+        textPassage: 'Anzeige A: www.pension-waldruh.de — Ruhige Doppelzimmer mit Frühstück für Urlauber, nur 55 Euro pro Nacht.',
+        textPassageB: 'Anzeige B: www.moebel-gebraucht.de — Günstige gebrauchte Sofas, Tische und Schränke zum Selbstabholen.',
+        frage: 'Sie besuchen eine Freundin in einer anderen Stadt und suchen ein günstiges Zimmer mit Frühstück.',
+        options: ['Anzeige A (pension-waldruh.de)', 'Anzeige B (moebel-gebraucht.de)'],
+        correctIndex: 0,
+        erklaerung: 'Anzeige A vermietet ruhige Zimmer inklusive Frühstück.'
+      },
+      {
+        id: 'a1m3_l5', teil: 2, nummerLabel: 'Teil 2 · Aufgabe 5',
+        kontextTitel: 'Sport oder Musik?',
+        textPassage: 'Anzeige A: www.gitarrenstudio-bonn.de — Gitarrenunterricht für Anfänger jeden Mittwochabend.',
+        textPassageB: 'Anzeige B: www.schwimmclub-rhein.de — Schwimmtraining für Kinder und Erwachsene im Hallenbad.',
+        frage: 'Sie möchten abends ein Musikinstrument lernen.',
+        options: ['Anzeige A (gitarrenstudio-bonn.de)', 'Anzeige B (schwimmclub-rhein.de)'],
+        correctIndex: 0,
+        erklaerung: 'Das Gitarrenstudio bietet Musikunterricht für Anfänger an.'
+      },
+      {
+        id: 'a1m3_l6', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 6',
+        kontextTitel: 'Schild an der Bibliothek',
+        textPassage: 'Liebe Leserinnen und Leser! Essen und Trinken ist in den Lesesälen verboten. Bitte schalten Sie Ihre Mobiltelefone lautlos.',
+        frage: 'Im Lesesaal darf man keinen Kuchen essen.',
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 0,
+        erklaerung: 'Essen und Trinken ist in den Lesesälen verboten.'
+      },
+      {
+        id: 'a1m3_l7', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 7',
+        kontextTitel: 'Hinweis im Bus',
+        textPassage: 'Fahrscheine erhalten Sie direkt beim Fahrer oder bequem über unsere Handy-App.',
+        frage: 'Man kann beim Busfahrer kein Ticket kaufen.',
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 1,
+        erklaerung: 'Man bekommt Fahrscheine direkt beim Fahrer oder per App.'
+      }
+    ],
+    schreiben: {
+      teil1Titel: 'Teil 1 · Formular ausfüllen',
+      teil1Kontext: 'Ihr Kollege Ruwan Jayasinghe (Postleitzahl 80331, Sendlinger Straße 12 in München) bestellt einen neuen Internetanschluss. Er möchte den Vertrag ab dem 01.07. mit monatlicher Abbuchung vom Konto starten.',
+      formFields: [
+        { id: 'f1', label: 'Vorname, Familienname', placeholder: 'Name eingeben', sampleValue: 'Ruwan Jayasinghe' },
+        { id: 'f2', label: 'Straße und Hausnummer', placeholder: 'Adresse', sampleValue: 'Sendlinger Straße 12' },
+        { id: 'f3', label: 'PLZ / Stadt', placeholder: 'PLZ und Ort', sampleValue: '80331 München' },
+        { id: 'f4', label: 'Vertragsbeginn (Datum)', placeholder: 'TT.MM.JJJJ', sampleValue: '01.07.' },
+        { id: 'f5', label: 'Zahlungsart', placeholder: 'z. B. Überweisung / Abbuchung', sampleValue: 'Abbuchung vom Konto' },
+      ],
+      teil2Titel: 'Teil 2 · Kurze E-Mail an einen Freund (ca. 30 Wörter)',
+      teil2Aufgabe: 'Sie haben gestern ein neues Handy gekauft. Schreiben Sie Ihrem Freund Lukas.',
+      teil2Punkte: [
+        'Welches Handy haben Sie gekauft und was hat es gekostet?',
+        'Wie gefällt Ihnen die Kamera?',
+        'Wann treffen wir uns diese Woche zum Kaffeetrinken?'
+      ],
+      minWords: 25,
+      musterloesung: 'Lieber Lukas,\nich habe mir gestern ein neues Smartphone gekauft. Es war im Angebot und hat nur 240 Euro gekostet. Die Kamera macht super Fotos! Wollen wir uns am Freitag um 17 Uhr im Café treffen?\nViele Grüße\nRuwan'
+    },
+    sprechenCards: [
+      {
+        id: 'a1m3_sp1', teil: 1,
+        titel: 'Teil 1 · Sich vorstellen',
+        anweisung: 'Sprechen Sie zu allen sieben Stichpunkten und buchstabieren Sie Ihren Vornamen.',
+        stichpunkte: ['Name', 'Alter', 'Land', 'Wohnort', 'Sprachen', 'Beruf', 'Hobbys'],
+        beispielAntwort: 'Hallo! Mein Name ist Tharindu Perera. Ich bin 29 Jahre alt und komme aus Sri Lanka. Ich wohne in Kandy und spreche Singhalesisch, Englisch und Deutsch. Von Beruf bin ich Koch. In meiner Freizeit spiele ich gern Cricket.',
+        visualTag: 'greeting'
+      },
+      {
+        id: 'a1m3_sp2', teil: 2,
+        titel: 'Teil 2 · Um Informationen bitten (Thema: Kleidung & Farben)',
+        anweisung: 'Ziehen Sie eine Wortkarte und stellen Sie Ihrem Partner eine passende Frage.',
+        thema: 'Kleidung & Einkaufen',
+        stichpunkte: ['Winterjacke', 'Lieblingsfarbe', 'Schuhgröße', 'Kaufhaus'],
+        beispielAntwort: '„Welche Farbe hat deine Winterjacke und wo kaufst du gern Kleidung?“ — „Meine Jacke ist dunkelblau. Ich kaufe meine Kleidung meistens im Zentrum.“',
+        visualTag: 'clothing'
+      },
+      {
+        id: 'a1m3_sp3', teil: 3,
+        titel: 'Teil 3 · Bitten formulieren (Reisen & Wetter)',
+        anweisung: 'Formulieren Sie eine höfliche Bitte zum Thema Wetter/Reisen.',
+        thema: 'Regenschirm / Fahrkarte / Uhrzeit',
+        stichpunkte: ['Bitte: „Könnten Sie mir bitte Ihren Regenschirm leihen?“', 'Reaktion: „Ja klar, hier bitte!“'],
+        beispielAntwort: '„Entschuldigung, es regnet draußen stark. Kann ich bitte kurz Ihren Schirm nehmen?“ — „Ja natürlich, kein Problem!“',
+        visualTag: 'rain'
+      }
+    ]
   }
 ];

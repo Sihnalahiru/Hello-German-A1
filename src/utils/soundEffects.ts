@@ -1,7 +1,27 @@
+const SFX_MUTE_KEY = 'hello_german_sfx_muted';
+
 let audioCtx: AudioContext | null = null;
 
+export function isSoundMuted(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.localStorage.getItem(SFX_MUTE_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+export function setSoundMuted(muted: boolean): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(SFX_MUTE_KEY, muted ? 'true' : 'false');
+  } catch {
+    // Ignore storage errors
+  }
+}
+
 function getAudioContext(): AudioContext | null {
-  if (typeof window === 'undefined') return null;
+  if (typeof window === 'undefined' || isSoundMuted()) return null;
   const Ctx =
     window.AudioContext ||
     (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
@@ -101,4 +121,23 @@ export function playClickSound(): void {
   gain.connect(ctx.destination);
   osc.start(now);
   osc.stop(now + 0.055);
+}
+
+export function playFlipSound(): void {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(320, now);
+  osc.frequency.exponentialRampToValueAtTime(540, now + 0.065);
+
+  gain.gain.setValueAtTime(0.05, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(now);
+  osc.stop(now + 0.075);
 }

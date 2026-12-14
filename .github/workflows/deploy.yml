@@ -2,7 +2,7 @@ name: Deploy HelloGerman PWA to GitHub Pages
 
 on:
   push:
-    branches: ['main']
+    branches: ['main', 'master']
   workflow_dispatch:
 
 permissions:
@@ -24,15 +24,16 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: 'npm'
       - name: Install dependencies
-        run: npm ci
+        run: npm install --no-audit --no-fund
       - name: Build for GitHub Pages
         env:
           GITHUB_PAGES: 'true'
         run: npm run build
-      - name: Copy 404 fallback for SPA routing
-        run: cp dist/index.html dist/404.html
+      - name: Add .nojekyll and 404 SPA fallback
+        run: |
+          touch dist/.nojekyll
+          cp dist/index.html dist/404.html
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

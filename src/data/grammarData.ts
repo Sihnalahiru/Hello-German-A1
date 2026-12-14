@@ -407,4 +407,202 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
       },
     ],
   },
+  {
+    id: 'gram-a1-questions',
+    level: 'A1',
+    titleDe: 'W-Fragen & Ja/Nein-Fragen',
+    titleEn: 'Question Words & Yes/No Questions',
+    titleSi: 'ප්‍රශ්න වචන (W-Fragen) සහ ඔව්/නැහැ ප්‍රශ්න',
+    summaryEn:
+      'In German W-questions (Wer, Was, Wo, Wohin, Woher, Wann, Wie, Warum), the question word comes FIRST and the conjugated verb ALWAYS comes SECOND. In Yes/No questions, the conjugated verb comes FIRST!',
+    summarySi:
+      'W-ප්‍රශ්නවලදී (Wer, Was, Wo, Wann, Wie, Warum) ප්‍රශ්න වචනය පළමුවෙන්ද ක්‍රියා පදය දෙවන ස්ථානයේද යෙදේ. ඔව්/නැහැ ප්‍රශ්නවලදී ක්‍රියා පදය මුලටම පැමිණේ!',
+    keyPointsEn: [
+      'Wo? = Where (static location); Wohin? = Where to (direction); Woher? = Where from (origin).',
+      'Wie viel? = How much (uncountable); Wie viele? = How many (plural countable); Wie spät? = What time?',
+      'Ja/Nein-Fragen start directly with the verb: "Sprechen Sie Deutsch?"'
+    ],
+    keyPointsSi: [
+      'Wo? = කොහේද? (ස්ථානය); Wohin? = කොහේටද? (ගමන); Woher? = කොහෙන්ද? (පැමිණීම).',
+      'Wie viel? = කොපමණද?; Wie lange? = කොච්චර වෙලාද?; Warum? = ඇයි?',
+      'ඔව්/නැහැ ප්‍රශ්නවලදී ක්‍රියාපදය මුලින් යෙදේ: "Kommst du heute?"'
+    ],
+    tableHeaders: ['W-Wort', 'Meaning (EN / SI)', 'Example Question', 'Sample Answer'],
+    tableRows: [
+      { col1: 'Wer? / Was?', col2: 'Who? / What? (කවුද / කුමක්ද)', col3: 'Wer wohnt hier?', col4: 'Frau Weber.' },
+      { col1: 'Wo? / Wohin?', col2: 'Where? / Where to? (කොහේද)', col3: 'Wohin fährst du?', col4: 'Nach Berlin.' },
+      { col1: 'Woher?', col2: 'Where from? (කොහෙන්ද)', col3: 'Woher kommen Sie?', col4: 'Aus Sri Lanka.' },
+      { col1: 'Wann? / Wie oft?', col2: 'When? / How often? (කවදාද)', col3: 'Wann beginnt der Kurs?', col4: 'Um 9:00 Uhr.' },
+    ],
+    examples: [
+      { de: 'Woher kommst du und wo wohnst du jetzt?', en: 'Where do you come from and where do you live now?', si: 'ඔබ කොහෙන්ද එන්නේ සහ දැන් පදිංචි කොහේද?' },
+      { de: 'Haben Sie am Montagvormittag Zeit?', en: 'Do you have time on Monday morning?', si: 'සඳුදා උදේ ඔබට වේලාවක් තිබේද?' },
+    ],
+    drills: [
+      {
+        questionDe: 'Ergänzen Sie: „___ fahren wir im Sommer?“ — „Nach Hamburg.“',
+        options: ['Wohin', 'Wo', 'Woher'],
+        answer: 'Wohin',
+        noteEn: '"fahren nach" expresses direction/destination, so use "Wohin?".',
+        noteSi: 'ගමනාන්තයක් ගැන අසන නිසා "Wohin?" (කොහේටද?) යෙදේ.'
+      },
+      {
+        questionDe: 'Welche Ja/Nein-Frage ist richtig?',
+        options: ['Trinkst du gern Tee?', 'Du trinkst gern Tee?', 'Gern trinkst du Tee?'],
+        answer: 'Trinkst du gern Tee?',
+        noteEn: 'Yes/No questions always place the verb in Position 1.',
+        noteSi: 'ඔව්/නැහැ ප්‍රශ්නයක ක්‍රියා පදය (Trinkst) පළමු ස්ථානයේ සිටී.'
+      },
+    ],
+  },
+  {
+    id: 'gram-a1-imperativ',
+    level: 'A1',
+    titleDe: 'Imperativ & Höfliche Bitten',
+    titleEn: 'Imperative Commands & Polite Requests',
+    titleSi: 'විධාන සහ ආචාරශීලී ඉල්ලීම් (Imperativ)',
+    summaryEn:
+      'Use the Imperative for instructions, signs, and Sprechen Teil 3! Formal (Sie) keeps "Sie" after the verb ("Kommen Sie bitte!"). Informal singular (du) drops the "-st" and "du" ("Komm bitte!").',
+    summarySi:
+      'උපදෙස් දීමට හා Sprechen විභාග කොටසේ ඉල්ලීම් කිරීමට Imperativ භාවිතා වේ. ආචාරශීලී (Sie) ආකාරයේදී ක්‍රියාපදය මුලට ගෙන "Sie" පසුව යොදයි ("Sprechen Sie bitte!").',
+    keyPointsEn: [
+      'Formal (Sie): Verb + Sie + bitte ("Lesen Sie den Text bitte!")',
+      'Plural (ihr): Remove "ihr", keep -t ("Lest das Buch!")',
+      'Singular (du): Verb stem without -st or du ("Mach das Fenster auf!", "Nimm einen Stift!")',
+      'Exception "sein": Seien Sie, sei, seid!'
+    ],
+    keyPointsSi: [
+      'Sie (ආචාරශීලී): ක්‍රියා පදය + Sie + bitte ("Füllen Sie bitte das Formular aus!")',
+      'ihr (බහුවචන): -t අග කොටස සමඟ ("Kommt schnell!")',
+      'du (ඒකවචන මිතුරු): du සහ -st ඉවත් කරන්න ("Gib mir bitte das Salz!")',
+      'වැඩි ආචාරශීලී බව සඳහා: "Könnten Sie bitte...?" යොදන්න.'
+    ],
+    tableHeaders: ['Infinitiv', 'Sie (Formal)', 'du (Informal)', 'ihr (Plural)'],
+    tableRows: [
+      { col1: 'kommen', col2: 'Kommen Sie bitte!', col3: 'Komm bitte!', col4: 'Kommt bitte!' },
+      { col1: 'nehmen', col2: 'Nehmen Sie Platz!', col3: 'Nimm das Buch!', col4: 'Nehmt das Buch!' },
+      { col1: 'sprechen', col2: 'Sprechen Sie langsam!', col3: 'Sprich langsamer!', col4: 'Sprecht lauter!' },
+      { col1: 'sein', col2: 'Seien Sie pünktlich!', col3: 'Sei ruhig!', col4: 'Seid ruhig!' },
+    ],
+    examples: [
+      { de: 'Geben Sie mir bitte noch eine Tasse Kaffee!', en: 'Please give me another cup of coffee!', si: 'කරුණාකර මට තව කෝපි කෝප්පයක් දෙන්න!' },
+      { de: 'Mach bitte die Tür zu, es ist kalt.', en: 'Please close the door, it is cold.', si: 'කරුණාකර දොර වහන්න, සීතලයි.' },
+    ],
+    drills: [
+      {
+        questionDe: 'Formeller Imperativ an Frau Weber: „___ Sie bitte langsam!“ (sprechen)',
+        options: ['Sprechen', 'Sprich', 'Sprecht'],
+        answer: 'Sprechen',
+        noteEn: 'Formal imperative always uses the infinitive form + Sie.',
+        noteSi: '"Sie" සමඟ Imperativ හිදී මූල ක්‍රියාපදය (Sprechen Sie) යෙදේ.'
+      },
+      {
+        questionDe: 'Informeller Imperativ an deinen Freund: „___ mir bitte dein Handy!“ (geben)',
+        options: ['Gib', 'Gebst', 'Geben'],
+        answer: 'Gib',
+        noteEn: 'Stem-vowel change e->i applies in du-imperative: gib!',
+        noteSi: '"geben" හි du-විධානය "Gib" වේ.'
+      },
+    ],
+  },
+  {
+    id: 'gram-a1-time-prepositions',
+    level: 'A1',
+    titleDe: 'Temporale Präpositionen (am · um · im · seit · vor)',
+    titleEn: 'Time Prepositions (am, um, im, seit, vor)',
+    titleSi: 'කාලය හඟවන නිපාත (am, um, im, seit, vor)',
+    summaryEn:
+      'Using the right time preposition is tested in every Goethe A1 and A2 exam: "um" for clock times, "am" for days & parts of day, "im" for months & seasons, and "seit + Dativ" for ongoing actions starting in the past!',
+    summarySi:
+      'Goethe විභාගයේ අනිවාර්යයෙන්ම එන කාල නිපාත: වේලාවට "um", දින හා දවසේ කොටස්වලට "am", මාස හා සෘතුවලට "im", සහ අතීතයේ පටන් තවමත් සිදුවන දේට "seit" යෙදේ.',
+    keyPointsEn: [
+      'um + Uhrzeit: um 8:30 Uhr, um Mitternacht.',
+      'am + Tag/Tageszeit/Datum: am Montag, am Morgen, am 15. Mai (EXCEPTION: in der Nacht!).',
+      'im + Monat/Jahreszeit: im Januar, im Sommer.',
+      'seit + Dativ (Present tense!): "Ich wohne seit zwei Jahren in Köln." (still living there!).'
+    ],
+    keyPointsSi: [
+      'um: ඔරලෝසු වේලාව (um 9 Uhr).',
+      'am: සතියේ දින, දවසේ කොටස් සහ දින (am Samstag, am Abend — වෙනස: in der Nacht).',
+      'im: මාස සහ සෘතු (im Juli, im Winter).',
+      'seit (+ Dativ): පටන් තවමත් (Ich lerne seit drei Monaten Deutsch).'
+    ],
+    tableHeaders: ['Präposition', 'Used With', 'Examples', 'English / සිංහල'],
+    tableRows: [
+      { col1: 'um', col2: 'Clock time', col3: 'um 14:15 Uhr, um halb acht', col4: 'at 2:15 PM / 14:15 ට' },
+      { col1: 'am', col2: 'Days, dates, daytime', col3: 'am Freitag, am 3. Oktober', col4: 'on Friday / සිකුරාදාට' },
+      { col1: 'im', col2: 'Months & Seasons', col3: 'im August, im Frühling', col4: 'in August / අගෝස්තු මාසයේ' },
+      { col1: 'seit (+ Dativ)', col2: 'Still happening now', col3: 'seit einer Woche / seit 2024', col4: 'for / since / සිට' },
+    ],
+    examples: [
+      { de: 'Am Dienstag um 10 Uhr habe ich einen Arzttermin.', en: 'On Tuesday at 10 AM I have a doctor’s appointment.', si: 'අඟහරුවාදා උදේ 10ට මට වෛද්‍ය හමුවීමක් ඇත.' },
+      { de: 'Ich lerne seit sechs Monaten intensiv Deutsch.', en: 'I have been learning German intensively for six months.', si: 'මම මාස හයක සිට උනන්දුවෙන් ජර්මන් ඉගෙන ගනිමි.' },
+    ],
+    drills: [
+      {
+        questionDe: 'Ergänzen Sie: „Der Flug geht ___ 18:45 Uhr.“',
+        options: ['um', 'am', 'im'],
+        answer: 'um',
+        noteEn: 'Always use "um" before clock times.',
+        noteSi: 'වේලාවකට පෙර සැමවිටම "um" යෙදේ.'
+      },
+      {
+        questionDe: 'Ergänzen Sie: „___ November ist es in Berlin oft neblig.“',
+        options: ['Im', 'Am', 'Um'],
+        answer: 'Im',
+        noteEn: 'Months and seasons always take "im".',
+        noteSi: 'මාස සහ සෘතු සඳහා "im" යෙදේ.'
+      },
+    ],
+  },
+  {
+    id: 'gram-a2-comparative-superlative',
+    level: 'A2',
+    titleDe: 'Komparativ & Superlativ (als vs. wie)',
+    titleEn: 'Comparatives & Superlatives (als vs. wie)',
+    titleSi: 'සංසන්දනය කිරීම: Komparativ සහ Superlativ',
+    summaryEn:
+      'Compare things easily in A2: add "-er" + "als" for differences ("schneller als"), use "genauso ... wie" for equality ("so groß wie"), and use "am ...-sten" or "der/die/das ...-ste" for superlatives!',
+    summarySi:
+      'දෙකක් සංසන්දනය කිරීමේදී: වෙනසක් පෙන්වීමට "-er + als" (වඩා), සමාන බව පෙන්වීමට "genauso ... wie" (වගේම), සහ උපරිම අවස්ථාවට "am ...-sten" (හොඳම/වැඩිම) යෙදේ.',
+    keyPointsEn: [
+      'Equal: genauso + Adjektiv + wie ("Mein Bruder ist genauso groß wie ich.")',
+      'Different: Komparativ (-er) + als ("Der Zug ist schneller als der Bus.")',
+      'Short adjectives with a/o/u often take an Umlaut: alt -> älter, groß -> größer, warm -> wärmer, jung -> jünger.',
+      'Irregular champions: gut -> besser -> am besten; viel -> mehr -> am meisten; gern -> lieber -> am liebsten.'
+    ],
+    keyPointsSi: [
+      'සමාන: genauso ... wie (වගේම).',
+      'වෙනස්: "-er + als" (වඩා ... ය).',
+      'වැදගත් අක්‍රමවත් වචන: gut -> besser -> am besten (හොඳ -> වඩා හොඳ -> හොඳම), viel -> mehr -> am meisten, gern -> lieber -> am liebsten.'
+    ],
+    tableHeaders: ['Positiv', 'Komparativ (+ als)', 'Superlativ (am ...)', 'Meaning'],
+    tableRows: [
+      { col1: 'schnell', col2: 'schneller als', col3: 'am schnellsten', col4: 'fast / වේගවත්' },
+      { col1: 'groß', col2: 'größer als', col3: 'am größten', col4: 'big / විශාල' },
+      { col1: 'gut', col2: 'besser als', col3: 'am besten', col4: 'good / හොඳ' },
+      { col1: 'viel', col2: 'mehr als', col3: 'am meisten', col4: 'much / ගොඩක්' },
+    ],
+    examples: [
+      { de: 'Ein Tablet ist leichter als ein Laptop, aber das Handy ist am kleinsten.', en: 'A tablet is lighter than a laptop, but the phone is smallest.', si: 'ටැබ්ලට් එක ලැප්ටොප් එකට වඩා සැහැල්ලු ය, නමුත් දුරකථනය කුඩාම වේ.' },
+      { de: 'Heute ist es genauso heiß wie gestern.', en: 'Today it is just as hot as yesterday.', si: 'අද ඊයේ වගේම රස්නයයි.' },
+    ],
+    drills: [
+      {
+        questionDe: 'Ergänzen Sie: „Deutsch macht Spaß, aber Sprechen finde ich besser ___ Grammatik.“',
+        options: ['als', 'wie', 'am'],
+        answer: 'als',
+        noteEn: 'After a comparative ("besser"), always use "als" (than)!',
+        noteSi: '"besser" වැනි සංසන්දනාත්මක පදයකට පසුව "als" (වඩා) යෙදේ.'
+      },
+      {
+        questionDe: 'Wie heißt der Superlativ von „gut“? „Dieses Café schmeckt ___!“',
+        options: ['am besten', 'am gutsten', 'besser'],
+        answer: 'am besten',
+        noteEn: 'gut -> besser -> am besten.',
+        noteSi: '"gut" හි උපරිම ස්වරූපය "am besten" වේ.'
+      },
+    ],
+  },
 ];
+

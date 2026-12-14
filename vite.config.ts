@@ -5,10 +5,13 @@ import path from 'path';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
-const isGitHubPages = process.env.GITHUB_PAGES === 'true';
-const base = isGitHubPages ? '/HelloGerman/' : '/';
+export default defineConfig(({ command }) => {
+  // Use '/' in dev server (port 3000) and relative './' in production builds
+  // unless an explicit VITE_BASE_PATH is supplied. Relative './' guarantees
+  // GitHub Pages (/HelloGerman/), custom domains, and subpaths never hit 404 white screens.
+  const isDev = command === 'serve';
+  const base = isDev ? '/' : process.env.VITE_BASE_PATH || './';
 
-export default defineConfig(() => {
   return {
     base,
     plugins: [
@@ -24,31 +27,31 @@ export default defineConfig(() => {
           'pwa-maskable-512x512.png',
         ],
         manifest: {
-          id: base,
-          name: 'HelloGerman A1 — Goethe Start Deutsch 1',
+          id: './',
+          name: 'HelloGerman — Goethe A1 & A2 Sinhala/English PWA',
           short_name: 'HelloGerman',
           description:
-            'Bilingual Sinhala & English Goethe A1 Start Deutsch 1 Listening, Real Exam Simulator, German Alphabet & Vocabulary PWA.',
-          theme_color: '#0F2942',
-          background_color: '#F8FAFC',
+            'Gamified Tri-Lingual (German, English, Sinhala) Goethe A1 & A2 Learning App, Alphabet, Grammar, Irregular Verbs & 100% German Exam Simulator.',
+          theme_color: '#58CC02',
+          background_color: '#F7F9FC',
           display: 'standalone',
-          start_url: base,
-          scope: base,
+          start_url: './',
+          scope: './',
           icons: [
             {
-              src: `${base}pwa-192x192.png`,
+              src: './pwa-192x192.png',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: `${base}pwa-512x512.png`,
+              src: './pwa-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: `${base}pwa-maskable-512x512.png`,
+              src: './pwa-maskable-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
@@ -58,6 +61,7 @@ export default defineConfig(() => {
         workbox: {
           globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,gif,mp4,woff,woff2}'],
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+          cleanupOutdatedCaches: true,
           runtimeCaching: [
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
@@ -90,8 +94,7 @@ export default defineConfig(() => {
           ],
         },
         devOptions: {
-          enabled: true,
-          type: 'module',
+          enabled: false,
         },
       }),
       // Copies src/assets into dist/ so root-relative URLs like

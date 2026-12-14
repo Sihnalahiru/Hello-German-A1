@@ -538,5 +538,206 @@ export const A2_EXAM_SETS: GoetheExamSet[] = [
         visualTag: 'nature'
       }
     ]
+  },
+
+  // ==================== A2 MODELLTEST 3 ====================
+  {
+    id: 'a2-modelltest-3',
+    level: 'A2',
+    modelltestNumber: 3,
+    titel: 'Goethe-Zertifikat A2 — Modelltest 3',
+    untertitel: 'Vertiefungstest: Wohnungssuche, Verkehr, Gesundheit & Kultur',
+    hoerenMinutes: 30,
+    lesenMinutes: 30,
+    schreibenMinutes: 30,
+    sprechenMinutes: 15,
+    hoerenQuestions: [
+      {
+        id: 'a2m3_h1', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 1', maxPlays: 1,
+        situation: 'Sie hören eine Nachricht auf der Mailbox:',
+        frage: 'Wann kommt der Handwerker für die Heizung?',
+        dialogue: [{ speaker: 'A', text: 'Guten Tag Familie Fernando, hier ist Sanitär Wagner. Heute schaffen wir es leider nicht, aber morgen zwischen neun und elf Uhr reparieren wir Ihre Heizung.' }],
+        options: ['a) Heute Nachmittag.', 'b) Morgen zwischen 9 und 11 Uhr.', 'c) Erst nächste Woche.'],
+        correctIndex: 1,
+        erklaerung: 'Der Handwerker kommt morgen zwischen 9 und 11 Uhr.'
+      },
+      {
+        id: 'a2m3_h2', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 2', maxPlays: 1,
+        situation: 'Sie hören eine Verkehrsdurchsage im Radio:',
+        frage: 'Warum sollen Autofahrer heute früher losfahren?',
+        dialogue: [{ speaker: 'B', text: 'Achtung im Berufsverkehr: Auf der B10 gibt es wegen Bauarbeiten nur eine Spur. Planen Sie mindestens zwanzig Minuten mehr Fahrzeit ein.' }],
+        options: ['a) Wegen Schnee auf der Straße.', 'b) Wegen einer Baustelle auf der B10.', 'c) Wegen eines Festes im Zentrum.'],
+        correctIndex: 1,
+        erklaerung: 'Wegen Bauarbeiten auf der B10 ist nur eine Spur frei.'
+      },
+      {
+        id: 'a2m3_h3', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 3', maxPlays: 1,
+        situation: 'Sie hören eine Durchsage im Zug:',
+        frage: 'Was müssen Fahrgäste Richtung Stuttgart tun?',
+        dialogue: [{ speaker: 'A', text: 'Sehr geehrte Fahrgäste, dieser Zug endet heute in Mannheim. Reisende nach Stuttgart steigen bitte in den Anschlusszug auf Gleis drei um.' }],
+        options: ['a) Im Zug sitzen bleiben.', 'b) Auf Gleis 3 umsteigen.', 'c) Einen Bus vor dem Bahnhof nehmen.'],
+        correctIndex: 1,
+        erklaerung: 'Fahrgäste nach Stuttgart müssen in Mannheim auf Gleis 3 umsteigen.'
+      },
+      {
+        id: 'a2m3_h4', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 4', maxPlays: 1,
+        situation: 'Sie hören eine Information beim Bürgeramt:',
+        frage: 'Was kostet ein neuer Personalausweis für Erwachsene?',
+        dialogue: [{ speaker: 'B', text: 'Für einen neuen Personalausweis zahlen Personen über vierundzwanzig Jahre eine Gebühr von siebenunddreißig Euro. Sie können direkt mit Karte zahlen.' }],
+        options: ['a) 22 Euro.', 'b) 37 Euro.', 'c) 47 Euro.'],
+        correctIndex: 1,
+        erklaerung: 'Die Gebühr beträgt siebenunddreißig Euro (37 €).'
+      },
+      {
+        id: 'a2m3_h5', teil: 2, nummerLabel: 'Teil 2 · Aufgabe 5', maxPlays: 1,
+        situation: 'Gespräch über die neue Wohnung von Sofia:',
+        frage: 'Sofias neue Wohnung hat einen großen Balkon.',
+        dialogue: [
+          { speaker: 'A', text: 'Sofia, wie gefällt dir deine neue Wohnung?' },
+          { speaker: 'B', text: 'Sie ist schön hell und hat einen großen Balkon nach Süden. Nur die Treppen in den vierten Stock sind etwas anstrengend.' }
+        ],
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 0,
+        erklaerung: 'Sofia sagt ausdrücklich, die Wohnung hat einen großen Balkon nach Süden.'
+      },
+      {
+        id: 'a2m3_h6', teil: 2, nummerLabel: 'Teil 2 · Aufgabe 6', maxPlays: 1,
+        situation: 'Fortsetzung des Gesprächs:',
+        frage: 'Im Wohnhaus gibt es einen modernen Aufzug.',
+        dialogue: [
+          { speaker: 'A', text: 'Habt ihr keinen Aufzug im Haus?' },
+          { speaker: 'B', text: 'Nein, in diesem Altbau gibt es leider keinen Aufzug. Aber als Sporttraining ist das ganz gut!' }
+        ],
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 1,
+        erklaerung: 'In dem Altbau gibt es leider keinen Aufzug.'
+      },
+      {
+        id: 'a2m3_h7', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 7', maxPlays: 2,
+        frage: 'Welches Geburtstagsgeschenk kaufen die Freunde für Paul?',
+        dialogue: [
+          { speaker: 'A', text: 'Paul liebt Kochen, sollen wir ihm ein Kochbuch kaufen?' },
+          { speaker: 'B', text: 'Er hat schon zehn Kochbücher! Wie wäre es mit einem Gutschein für ein gutes Restaurant?' },
+          { speaker: 'A', text: 'Stimmt, das ist viel besser!' }
+        ],
+        options: ['a) Ein Kochbuch.', 'b) Einen Restaurant-Gutschein.', 'c) Eine neue Jacke.'],
+        correctIndex: 1,
+        erklaerung: 'Sie entscheiden sich für einen Restaurant-Gutschein.'
+      },
+      {
+        id: 'a2m3_h8', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 8', maxPlays: 2,
+        frage: 'Warum möchte Herr Bandara sein Konto wechseln?',
+        dialogue: [
+          { speaker: 'A', text: 'Guten Tag, warum möchten Sie denn ein Konto bei uns eröffnen?' },
+          { speaker: 'B', text: 'Bei meiner alten Bank zahle ich jeden Monat acht Euro Gebühren. Hier ist das Girokonto für Gehaltsempfänger kostenlos.' }
+        ],
+        options: ['a) Seine alte Bank war zu teuer.', 'b) Er hat seine Geheimzahl vergessen.', 'c) Seine Bank hat geschlossen.'],
+        correctIndex: 0,
+        erklaerung: 'Bei der alten Bank musste er 8 Euro Gebühren pro Monat bezahlen.'
+      }
+    ],
+    lesenQuestions: [
+      {
+        id: 'a2m3_l1', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 1',
+        kontextTitel: 'Wohnungsanzeige in München',
+        textPassage: 'Schöne 2-Zimmer-Wohnung in ruhiger Lage, 58 qm, Einbauküche vorhanden, 5 Minuten zur U-Bahn. Kaltmiete: 780 Euro + 170 Euro Nebenkosten. Haustiere nach Absprache. Frei ab 1. September.',
+        frage: 'Die Wohnung hat schon eine Küche eingebaut.',
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 0,
+        erklaerung: 'In der Anzeige steht: „Einbauküche vorhanden“.'
+      },
+      {
+        id: 'a2m3_l2', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 2',
+        kontextTitel: 'Wohnungsanzeige in München',
+        textPassage: 'Kaltmiete: 780 Euro + 170 Euro Nebenkosten. Haustiere nach Absprache.',
+        frage: 'Die Nebenkosten sind in den 780 Euro schon enthalten.',
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 1,
+        erklaerung: '780 € ist nur die Kaltmiete; dazu kommen noch 170 € Nebenkosten.'
+      },
+      {
+        id: 'a2m3_l3', teil: 2, nummerLabel: 'Teil 2 · Aufgabe 3',
+        kontextTitel: 'Kurse & Workshops',
+        textPassage: 'Angebot A: Erste-Hilfe-Kurs für Führerschein-Bewerber — Jeden Samstag von 9 bis 16 Uhr mit offiziellem Zertifikat.',
+        textPassageB: 'Angebot B: Kochkurs „Gesunde Küche im Büro“ — Dienstagabend von 18 bis 21 Uhr inklusive Getränke.',
+        frage: 'Sie möchten nächsten Monat Ihren Führerschein machen und brauchen noch den Erste-Hilfe-Nachweis.',
+        options: ['Angebot A (Erste-Hilfe-Kurs)', 'Angebot B (Kochkurs)'],
+        correctIndex: 0,
+        erklaerung: 'Angebot A liefert den offiziellen Erste-Hilfe-Kurs für den Führerschein.'
+      },
+      {
+        id: 'a2m3_l4', teil: 2, nummerLabel: 'Teil 2 · Aufgabe 4',
+        kontextTitel: 'Service auf der Website',
+        textPassage: 'Link A: Paketverfolgung — Geben Sie Ihre 12-stellige Sendungsnummer ein und sehen Sie, wo Ihr Paket gerade ist.',
+        textPassageB: 'Link B: Porto-Rechner — Berechnen Sie hier vorab, wie viel ein Brief oder Paket ins Ausland kostet.',
+        frage: 'Sie wollen wissen, wie viel der Versand eines Pakets nach Colombo kostet.',
+        options: ['Link A (Paketverfolgung)', 'Link B (Porto-Rechner)'],
+        correctIndex: 1,
+        erklaerung: 'Der Porto-Rechner berechnet die Versandkosten vorab.'
+      },
+      {
+        id: 'a2m3_l5', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 5',
+        kontextTitel: 'E-Mail vom Reisebüro',
+        textPassage: 'Sehr geehrte Frau Rodrigo, leider hat sich die Abflugzeit Ihres Fluges nach Frankfurt um zwei Stunden nach hinten verschoben. Sie fliegen jetzt erst um 13:40 Uhr ab. Ihre Sitzplätze bleiben unverändert.',
+        frage: 'Frau Rodrigo fliegt jetzt früher ab als geplant.',
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 1,
+        erklaerung: 'Der Flug verschiebt sich um zwei Stunden nach hinten (später).'
+      },
+      {
+        id: 'a2m3_l6', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 6',
+        kontextTitel: 'Hinweis in der Werkstatt',
+        textPassage: 'Während Ihr Auto in unserer Werkstatt repariert wird, können Sie kostenlos ein Fahrrad oder für 15 Euro pro Tag einen Leihwagen nutzen.',
+        frage: 'Kunden bekommen während der Reparatur kostenlos ein Fahrrad.',
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 0,
+        erklaerung: 'Ein Fahrrad kann kostenlos genutzt werden.'
+      }
+    ],
+    schreiben: {
+      teil1Titel: 'Teil 1 · SMS an eine Kollegin (20–30 Wörter)',
+      teil1Kontext: 'Sie stehen auf der Autobahn im Stau und schaffen es nicht pünktlich zur Besprechung um 10 Uhr. Schreiben Sie Ihrer Kollegin Hannah.',
+      formFields: [
+        { id: 's1', label: 'Empfängerin', placeholder: 'Hannah', sampleValue: 'Hannah' },
+        { id: 's2', label: 'Ihre SMS-Nachricht (Grund + wann Sie da sind + Bitte)', placeholder: 'Schreiben Sie hier...', sampleValue: 'Hallo Hannah, tut mir leid, ich stehe wegen einer Baustelle auf der A8 im Stau! Ich bin erst um 10:30 Uhr im Büro. Kannst du dem Chef bitte Bescheid sagen? Danke, bis gleich!' }
+      ],
+      teil2Titel: 'Teil 2 · Anfrage an eine Wohnungsverwaltung (30–40 Wörter)',
+      teil2Aufgabe: 'Sie haben eine Dreizimmerwohnung im Internet gesehen und möchten an die Hausverwaltung schreiben.',
+      teil2Punkte: [
+        'Stellen Sie sich kurz vor (Beruf / Familie).',
+        'Fragen Sie nach einem Besichtigungstermin.',
+        'Fragen Sie, ob die Nebenkosten die Heizung enthalten.'
+      ],
+      minWords: 32,
+      musterloesung: 'Sehr geehrte Damen und Herren,\nich interessiere mich für die Dreizimmerwohnung in der Parkstraße. Ich arbeite als Ingenieur und suche eine ruhige Wohnung für meine Frau und mich. Wann könnten wir die Wohnung besichtigen? Sind die Heizkosten schon in den Nebenkosten enthalten?\nMit freundlichen Grüßen\nMalith Silva'
+    },
+    sprechenCards: [
+      {
+        id: 'a2m3_sp1', teil: 1,
+        titel: 'Teil 1 · Fragen zur Person',
+        anweisung: 'Führen Sie ein lockeres Gespräch anhand von vier Stichpunkten.',
+        stichpunkte: ['Wohnung / Stadtteil', 'Erste Arbeitserfahrung', 'Lieblingsfest', 'Verkehrsmittel'],
+        beispielAntwort: '„Wie gefällt dir dein Stadtteil und wie kommst du zur Arbeit?“ — „Ich wohne in einer ruhigen Straße, aber in fünf Minuten bin ich an der U-Bahn. Zur Arbeit brauche ich nur zwanzig Minuten.“',
+        visualTag: 'home'
+      },
+      {
+        id: 'a2m3_sp2', teil: 2,
+        titel: 'Teil 2 · Über eigene Erfahrungen berichten (Gesundheit & Sport)',
+        anweisung: 'Berichten Sie zwei Minuten lang über Ihre tägliche Routine für Gesundheit und Fitness.',
+        thema: 'Wie bleibe ich gesund und fit?',
+        stichpunkte: ['Ernährung (Obst / Gemüse / Wasser)', 'Sport oder Bewegung', 'Schlaf & Pausen', 'Was vermeide ich?'],
+        beispielAntwort: 'Um gesund zu bleiben, trinke ich täglich zwei Liter Wasser und esse viel frisches Gemüse. Dreimal pro Woche gehe ich eine Stunde spazieren oder spiele Badminton. Außerdem versuche ich, vor 23 Uhr zu schlafen.',
+        visualTag: 'health'
+      },
+      {
+        id: 'a2m3_sp3', teil: 3,
+        titel: 'Teil 3 · Gemeinsam ein Wohnungsfest planen',
+        anweisung: 'Sie sind mit Ihrem Mitbewohner in eine neue Wohnung eingezogen. Planen Sie gemeinsam eine Einzugsparty.',
+        thema: 'Einzugsparty organisieren',
+        stichpunkte: ['Welcher Tag passt am besten?', 'Wen laden wir ein (Nachbarn / Freunde)?', 'Essen und Getränke', 'Musik und Dekoration'],
+        beispielAntwort: '„Sollen wir unsere Einzugsparty am nächsten Samstag um 18 Uhr feiern?“ — „Gute Idee! Ich finde, wir sollten auch unsere neuen Nachbarn einladen. Ich koche ein großes Curry und du besorgst die Getränke.“',
+        visualTag: 'gift'
+      }
+    ]
   }
 ];
