@@ -1,0 +1,542 @@
+import { GoetheExamSet } from '../types';
+
+export const A2_EXAM_SETS: GoetheExamSet[] = [
+  // ==================== A2 MODELLTEST 1 ====================
+  {
+    id: 'a2-modelltest-1',
+    level: 'A2',
+    modelltestNumber: 1,
+    titel: 'Goethe-Zertifikat A2 — Modelltest 1',
+    untertitel: 'Komplette A2-Prüfungssimulation: Hören, Lesen, Schreiben & Sprechen',
+    hoerenMinutes: 30,
+    lesenMinutes: 30,
+    schreibenMinutes: 30,
+    sprechenMinutes: 15,
+    hoerenQuestions: [
+      // TEIL 1 (1x hören, Radio/Ansagen)
+      {
+        id: 'a2m1_h1', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 1', maxPlays: 1,
+        situation: 'Sie hören eine Nachricht auf der Mailbox:',
+        frage: 'Wann kann Herr Klein sein Fahrrad abholen?',
+        dialogue: [
+          { speaker: 'B', text: 'Guten Tag, Herr Klein, hier ist die Fahrradwerkstatt Weber. Die Bremsen sind repariert, aber das neue Licht kommt erst morgen Vormittag. Sie können Ihr Fahrrad also am Donnerstag ab vierzehn Uhr abholen.' }
+        ],
+        options: ['a) Heute Nachmittag.', 'b) Am Donnerstagvormittag.', 'c) Am Donnerstag ab 14 Uhr.'],
+        correctIndex: 2,
+        erklaerung: 'Die Werkstatt sagt ausdrücklich: „am Donnerstag ab vierzehn Uhr abholen.“'
+      },
+      {
+        id: 'a2m1_h2', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 2', maxPlays: 1,
+        situation: 'Sie hören eine Radio-Wettervorhersage:',
+        frage: 'Wie wird das Wetter am Wochenende?',
+        dialogue: [
+          { speaker: 'A', text: 'Hier ist der Wetterbericht für Süddeutschland: Heute bleibt es noch neblig bei acht Grad. Am Samstag und Sonntag scheint jedoch überall die Sonne bei angenehmen siebzehn Grad.' }
+        ],
+        options: ['a) Neblig und kalt.', 'b) Sonnig und mild.', 'c) Gewitter und Regen.'],
+        correctIndex: 1,
+        erklaerung: 'Am Wochenende scheint die Sonne bei angenehmen 17 Grad.'
+      },
+      {
+        id: 'a2m1_h3', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 3', maxPlays: 1,
+        situation: 'Sie hören eine Durchsage im Kaufhaus:',
+        frage: 'Wo gibt es heute Rabatt auf Winterjacken?',
+        dialogue: [
+          { speaker: 'B', text: 'Liebe Kundinnen und Kunden! Entdecken Sie unsere Angebote im zweiten Stock: Alle Damen- und Herren-Wintermäntel sind heute dreißig Prozent günstiger. Sportgeräte finden Sie im vierten Stock.' }
+        ],
+        options: ['a) Im Erdgeschoss.', 'b) Im zweiten Stock.', 'c) Im vierten Stock.'],
+        correctIndex: 1,
+        erklaerung: 'Die reduzierten Wintermäntel befinden sich im zweiten Stock.'
+      },
+      {
+        id: 'a2m1_h4', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 4', maxPlays: 1,
+        situation: 'Sie hören eine Telefonansage Ihrer Zahnarztpraxis:',
+        frage: 'Wohin sollen Patienten im Notfall am Wochenende gehen?',
+        dialogue: [
+          { speaker: 'A', text: 'Willkommen bei der Praxis Dr. Lange. Unsere Sprechstunden sind montags bis freitags von 8 bis 18 Uhr. Bei starken Schmerzen am Wochenende wenden Sie sich bitte an die Zahnklinik am Stadtpark.' }
+        ],
+        options: ['a) In die Zahnklinik am Stadtpark.', 'b) In die Apotheke.', 'c) Direkt in die Praxis Dr. Lange.'],
+        correctIndex: 0,
+        erklaerung: 'Am Wochenende sollen Schmerzpatienten zur Zahnklinik am Stadtpark gehen.'
+      },
+      {
+        id: 'a2m1_h5', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 5', maxPlays: 1,
+        situation: 'Sie hören eine Information im Museum:',
+        frage: 'Was ist in der Ausstellung nicht erlaubt?',
+        dialogue: [
+          { speaker: 'B', text: 'Herzlich willkommen zur Fotoausstellung im Erdgeschoss. Sie dürfen hier gern Bilder für Ihre Familie machen, aber bitte ohne Blitz! Taschen und Schirme lassen Sie bitte an der Garderobe.' }
+        ],
+        options: ['a) Fotografieren ohne Blitz.', 'b) Mit Blitz fotografieren.', 'c) Jacken abgeben.'],
+        correctIndex: 1,
+        erklaerung: 'Man darf Fotos machen, aber ausdrücklich „ohne Blitz“.'
+      },
+      // TEIL 2 (1x hören, zusammenhängendes Gespräch)
+      {
+        id: 'a2m1_h6', teil: 2, nummerLabel: 'Teil 2 · Aufgabe 6', maxPlays: 1,
+        situation: 'Gespräch zwischen Nina und Jonas über ihre neue Wohnung:',
+        frage: 'Nina hat ein Problem mit ihrem Schlafzimmer.',
+        dialogue: [
+          { speaker: 'A', text: 'Hallo Jonas! Wie findest du denn deine neue Wohnung in der Parkstraße?' },
+          { speaker: 'B', text: 'Insgesamt super! Das Wohnzimmer ist groß und hell, und der Balkon gefällt mir sehr. Nur die Küche ist etwas klein für einen Esstisch.' }
+        ],
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 1,
+        erklaerung: 'Jonas (nicht Nina) beschreibt die Wohnung, und nur die Küche ist etwas klein.'
+      },
+      {
+        id: 'a2m1_h7', teil: 2, nummerLabel: 'Teil 2 · Aufgabe 7', maxPlays: 1,
+        situation: 'Fortsetzung des Gesprächs:',
+        frage: 'Jonas hat am Samstag beim Umzug viel Hilfe von Freunden bekommen.',
+        dialogue: [
+          { speaker: 'A', text: 'Und wie war der Umzug am Samstag? Musstest du alle Kartons allein tragen?' },
+          { speaker: 'B', text: 'Nein, zum Glück haben mir vier Freunde aus dem Sportverein geholfen. Danach haben wir zusammen Pizza bestellt.' }
+        ],
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 0,
+        erklaerung: 'Vier Freunde aus seinem Sportverein haben beim Umzug geholfen.'
+      },
+      {
+        id: 'a2m1_h8', teil: 2, nummerLabel: 'Teil 2 · Aufgabe 8', maxPlays: 1,
+        situation: 'Fortsetzung des Gesprächs:',
+        frage: 'Jonas sucht noch einen neuen Schrank für das Wohnzimmer.',
+        dialogue: [
+          { speaker: 'A', text: 'Hast du denn schon alle Möbel?' },
+          { speaker: 'B', text: 'Fast alles, nur ein Kleiderschrank fürs Schlafzimmer fehlt mir noch. Ich schaue morgen im Möbelhaus vorbei.' }
+        ],
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 1,
+        erklaerung: 'Er sucht keinen Schrank fürs Wohnzimmer, sondern einen Kleiderschrank fürs Schlafzimmer.'
+      },
+      // TEIL 3 (2x hören, Gespräche)
+      {
+        id: 'a2m1_h9', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 9', maxPlays: 2,
+        frage: 'Wie bezahlt die Kundin im Schuhgeschäft?',
+        dialogue: [
+          { speaker: 'A', text: 'Die Wanderschuhe kosten neunundachtzig Euro. Möchten Sie bar oder mit Karte zahlen?' },
+          { speaker: 'B', text: 'Gern mit meiner Bankkarte. Oh, geht auch Kreditkarte?' },
+          { speaker: 'A', text: 'Kreditkarten nehmen wir leider erst ab hundert Euro, aber Ihre normale Bankkarte funktioniert.' },
+          { speaker: 'B', text: 'Alles klar, dann nehme ich die normale Bankkarte.' }
+        ],
+        options: ['a) Bar.', 'b) Mit Kreditkarte.', 'c) Mit normaler Bankkarte.'],
+        correctIndex: 2,
+        erklaerung: 'Kreditkarte ist erst ab 100 € möglich, deshalb zahlt sie mit ihrer normalen Bankkarte.'
+      },
+      {
+        id: 'a2m1_h10', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 10', maxPlays: 2,
+        frage: 'Warum möchte Herr Roth ein neues Konto eröffnen?',
+        dialogue: [
+          { speaker: 'A', text: 'Guten Tag, ich bin vor einer Woche beruflich nach Frankfurt gezogen und fange hier nächste Woche bei einer Bank als Berater an. Deshalb brauche ich hier ein neues Girokonto.' },
+          { speaker: 'B', text: 'Herzlich willkommen in Frankfurt! Haben Sie Ihren Reisepass und die Meldebestätigung dabei?' }
+        ],
+        options: ['a) Er studiert jetzt in Frankfurt.', 'b) Er hat eine neue Arbeitsstelle in Frankfurt.', 'c) Er hat seine alte Karte verloren.'],
+        correctIndex: 1,
+        erklaerung: 'Er ist beruflich umgezogen und fängt nächste Woche bei einer Firma in Frankfurt an.'
+      },
+      {
+        id: 'a2m1_h11', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 11', maxPlays: 2,
+        frage: 'Welches Medium nutzt Julia am häufigsten für die Nachrichten?',
+        dialogue: [
+          { speaker: 'A', text: 'Liest du morgens noch eine gedruckte Zeitung, Julia?' },
+          { speaker: 'B', text: 'Selten. Auf dem Weg zur Arbeit höre ich meistens Nachrichten im Radio oder lese Artikel auf meinem Smartphone.' }
+        ],
+        options: ['a) Eine gedruckte Zeitung.', 'b) Radio und Smartphone.', 'c) Fernsehen am Abend.'],
+        correctIndex: 1,
+        erklaerung: 'Julia hört Nachrichten im Radio oder liest sie auf dem Smartphone.'
+      },
+      {
+        id: 'a2m1_h12', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 12', maxPlays: 2,
+        frage: 'Wohin fahren Tobias und seine Familie im Sommer?',
+        dialogue: [
+          { speaker: 'A', text: 'Fahrt ihr im Juli wieder an die Nordsee?' },
+          { speaker: 'B', text: 'Eigentlich wollten wir ans Meer, aber die Hotels waren zu teuer. Jetzt haben wir eine gemütliche Ferienwohnung in den Bergen gebucht.' }
+        ],
+        options: ['a) In die Berge.', 'b) An die Nordsee.', 'c) Auf eine Insel.'],
+        correctIndex: 0,
+        erklaerung: 'Da die Hotels am Meer zu teuer waren, haben sie eine Ferienwohnung in den Bergen gebucht.'
+      }
+    ],
+    lesenQuestions: [
+      {
+        id: 'a2m1_l1', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 1',
+        kontextTitel: 'Zeitungsbericht: Autofreie Innenstadt',
+        textPassage: 'Seit Anfang Mai dürfen am Samstagvormittag keine privaten Autos mehr durch die Fußgängerzone im Zentrum von Freiburg fahren. Stattdessen gibt es mehr Platz für Fahrräder, Straßenbahnen und kleine Cafés. Viele Geschäfte melden seitdem sogar mehr Besucher als früher.',
+        frage: 'Samstags am Vormittag fahren im Freiburger Zentrum nur Straßenbahnen und Fahrräder, keine Privatautos.',
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 0,
+        erklaerung: 'Private Autos dürfen samstagvormittags nicht mehr durch die Zone fahren.'
+      },
+      {
+        id: 'a2m1_l2', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 2',
+        kontextTitel: 'Zeitungsbericht: Autofreie Innenstadt',
+        textPassage: 'Viele Geschäfte melden seitdem sogar mehr Besucher als früher, obwohl einige Autofahrer zuerst unzufrieden waren.',
+        frage: 'Die Geschäfte im Zentrum haben jetzt weniger Kunden als früher.',
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 1,
+        erklaerung: 'Im Gegenteil: Viele Geschäfte melden sogar mehr Besucher als früher.'
+      },
+      {
+        id: 'a2m1_l3', teil: 2, nummerLabel: 'Teil 2 · Aufgabe 3',
+        kontextTitel: 'Veranstaltungen im Kulturzentrum',
+        textPassage: 'Programm A: Raum 104 · 16:00 Uhr — Bewerbungstraining für Berufseinsteiger: Wie schreibe ich einen guten Lebenslauf? Anmeldung im Sekretariat erforderlich.',
+        textPassageB: 'Programm B: Großer Saal · 18:30 Uhr — Internationaler Kochabend: Gäste kochen Spezialitäten aus zehn Ländern. Eintritt frei, keine Anmeldung nötig.',
+        frage: 'Sie möchten lernen, wie man eine professionelle Bewerbung auf Deutsch schreibt. Wohin gehen Sie?',
+        options: ['Programm A (Raum 104 · 16:00 Uhr)', 'Programm B (Großer Saal · 18:30 Uhr)'],
+        correctIndex: 0,
+        erklaerung: 'In Raum 104 findet um 16:00 Uhr das Bewerbungstraining statt.'
+      },
+      {
+        id: 'a2m1_l4', teil: 2, nummerLabel: 'Teil 2 · Aufgabe 4',
+        kontextTitel: 'Online-Shop Kundenservice',
+        textPassage: 'Option A: Reklamationen & Rücksendung — Ist Ihre Kleidung zu groß oder zu klein? Drucken Sie hier kostenlos Ihren Rücksendeschein aus.',
+        textPassageB: 'Option B: Lieferadresse ändern — Ist Ihr Paket noch nicht verschickt worden? Ändern Sie hier Ihre Straße oder Hausnummer.',
+        frage: 'Sie haben online einen Mantel bestellt, aber er passt leider nicht und Sie möchten ihn zurückschicken.',
+        options: ['Option A (Rücksendeschein)', 'Option B (Lieferadresse ändern)'],
+        correctIndex: 0,
+        erklaerung: 'Für eine Rücksendung wählt man Option A.'
+      },
+      {
+        id: 'a2m1_l5', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 5',
+        kontextTitel: 'E-Mail vom Vermieter',
+        textPassage: 'Sehr geehrte Frau Kumari, am kommenden Mittwoch zwischen 8:30 und 11:00 Uhr wird die Heizung in Ihrer Wohnung kontrolliert. Falls Sie in dieser Zeit arbeiten, können Sie den Schlüssel bei Ihrer Nachbarin Frau Becker im Erdgeschoss lassen. Mit freundlichen Grüßen, Hausverwaltung Meyer.',
+        frage: 'Frau Kumari muss am Mittwoch unbedingt selbst zu Hause bleiben.',
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 1,
+        erklaerung: 'Wenn sie arbeitet, kann sie den Schlüssel bei der Nachbarin Frau Becker lassen.'
+      },
+      {
+        id: 'a2m1_l6', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 6',
+        kontextTitel: 'E-Mail vom Vermieter',
+        textPassage: 'Am kommenden Mittwoch zwischen 8:30 und 11:00 Uhr wird die Heizung in Ihrer Wohnung kontrolliert.',
+        frage: 'Die Kontrolle der Heizung findet am Mittwochvormittag statt.',
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 0,
+        erklaerung: 'Die Uhrzeit 8:30 bis 11:00 Uhr liegt am Mittwochvormittag.'
+      },
+      {
+        id: 'a2m1_l7', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 7',
+        kontextTitel: 'Brief von der Bank',
+        textPassage: 'Sehr geehrter Herr Silva, Ihre neue Bankkarte wurde heute per Post an Ihre Adresse verschickt. Aus Sicherheitsgründen erhalten Sie Ihre geheime PIN-Nummer in zwei bis drei Tagen in einem getrennten Brief.',
+        frage: 'Bankkarte und PIN-Nummer kommen zusammen im gleichen Briefumschlag.',
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 1,
+        erklaerung: 'Die PIN kommt aus Sicherheitsgründen in einem getrennten Brief.'
+      },
+      {
+        id: 'a2m1_l8', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 8',
+        kontextTitel: 'Aushang im Betrieb',
+        textPassage: 'Liebe Kolleginnen und Kollegen! Am Freitag um 15 Uhr feiern wir das zehnjährige Jubiläum unserer Firma im Hof. Alle Mitarbeiter sind eingeladen. Es gibt Kaffee, Kuchen und Musik. Deshalb endet die Arbeit am Freitag bereits um 14:30 Uhr.',
+        frage: 'Die Mitarbeiter müssen am Freitag bis 17 Uhr arbeiten.',
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 1,
+        erklaerung: 'Die Arbeit endet am Freitag wegen der Feier schon um 14:30 Uhr.'
+      }
+    ],
+    schreiben: {
+      teil1Titel: 'Teil 1 · SMS an eine Freundin schreiben (20–30 Wörter)',
+      teil1Kontext: 'Sie stehen am Bahnhof, aber Ihr Zug hat 35 Minuten Verspätung. Schreiben Sie Ihrer Freundin Jana eine SMS.',
+      formFields: [
+        { id: 's1', label: 'Empfänger (An)', placeholder: 'Jana', sampleValue: 'Jana' },
+        { id: 's2', label: 'Ihre SMS-Nachricht (Grund + neue Ankunftszeit + Treffpunkt)', placeholder: 'Schreiben Sie hier Ihre SMS...', sampleValue: 'Hallo Jana, tut mir leid! Mein Zug hat 35 Minuten Verspätung. Ich komme erst um 18:15 Uhr an. Warte bitte im Café neben Gleis 2 auf mich!' }
+      ],
+      teil2Titel: 'Teil 2 · Formelle E-Mail schreiben (30–40 Wörter)',
+      teil2Aufgabe: 'Sie haben nächste Woche eine wichtige Besprechung bei Ihrem Chef Herrn Dr. Weber, aber Sie haben genau an diesem Tag einen Arzttermin.',
+      teil2Punkte: [
+        'Erklären Sie höflich, warum Sie nicht zur Besprechung kommen können.',
+        'Entschuldigen Sie sich.',
+        'Schlagen Sie einen neuen Termin (Tag und Uhrzeit) vor.'
+      ],
+      minWords: 32,
+      musterloesung: 'Sehr geehrter Herr Dr. Weber,\nleider kann ich am Dienstagvormittag nicht an unserer Besprechung teilnehmen, weil ich einen wichtigen Termin beim Zahnarzt habe. Ich bitte um Entschuldigung. Hätten Sie am Mittwoch um 10:00 Uhr Zeit für das Gespräch?\nMit freundlichen Grüßen\nSanjeewa Bandara'
+    },
+    sprechenCards: [
+      {
+        id: 'a2m1_sp1', teil: 1,
+        titel: 'Teil 1 · Fragen zur Person stellen & beantworten',
+        anweisung: 'Wählen Sie vier Themenkarten und führen Sie mit Ihrem Partner einen kurzen Dialog über persönliche Erfahrungen.',
+        stichpunkte: ['Kindheit / Schule', 'Beruf / Ausbildung', 'Wohnort / Wohnung', 'Wochenende / Freizeit'],
+        beispielAntwort: '„Wo bist du aufgewachsen und wie war deine Schulzeit?“ — „Ich bin in einem Dorf bei Matara aufgewachsen. Meine Schulzeit hat mir gut gefallen, besonders Sport und Musik.“',
+        visualTag: 'chat'
+      },
+      {
+        id: 'a2m1_sp2', teil: 2,
+        titel: 'Teil 2 · Über ein Thema berichten (Medien & Internet)',
+        anweisung: 'Berichten Sie zwei Minuten lang zusammenhängend über Ihre eigenen Gewohnheiten zu allen vier Punkten.',
+        thema: 'Wie nutze ich Handy und Internet?',
+        stichpunkte: ['Wie oft am Tag?', 'Wofür (Nachrichten / Lernen / Freunde)?', 'Vorteile im Alltag', 'Was machen Sie offline?'],
+        beispielAntwort: 'Ich nutze mein Smartphone täglich etwa zwei Stunden lang. Morgens lese ich Nachrichten und abends lerne ich mit einer Deutsch-App. Das Internet ist praktisch, weil man schnell Informationen findet. Am Wochenende lege ich das Handy aber oft weg und treffe Freunde im Park.',
+        visualTag: 'laptop'
+      },
+      {
+        id: 'a2m1_sp3', teil: 3,
+        titel: 'Teil 3 · Gemeinsam etwas planen (Abschiedsgeschenk kaufen)',
+        anweisung: 'Ihre Deutschlehrerin geht in Pension. Planen Sie gemeinsam mit Ihrem Partner ein Abschiedsgeschenk und eine kleine Feier.',
+        thema: 'Planung: Geschenk & Feier',
+        stichpunkte: ['Wann treffen wir uns zum Einkaufen?', 'Was kaufen wir (Blumen / Buch / Gutschein)?', 'Wie viel Geld gibt jeder?', 'Wer organisiert die Getränke?'],
+        beispielAntwort: '„Wann hast du Zeit, das Geschenk zu kaufen? Passt es dir am Freitag nach dem Kurs?“ — „Freitag ist super! Ich finde, wir sollten einen Blumenstrauß und einen Buchgutschein schenken. Wenn jeder fünf Euro gibt, reicht das gut.“',
+        visualTag: 'gift'
+      }
+    ]
+  },
+
+  // ==================== A2 MODELLTEST 2 ====================
+  {
+    id: 'a2-modelltest-2',
+    level: 'A2',
+    modelltestNumber: 2,
+    titel: 'Goethe-Zertifikat A2 — Modelltest 2',
+    untertitel: 'Praxisnahe Simulation: Arbeit, Umwelt, Gesundheit & Behörden',
+    hoerenMinutes: 30,
+    lesenMinutes: 30,
+    schreibenMinutes: 30,
+    sprechenMinutes: 15,
+    hoerenQuestions: [
+      {
+        id: 'a2m2_h1', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 1', maxPlays: 1,
+        situation: 'Sie hören eine Ansage im Bürgeramt:',
+        frage: 'Welchen Schalter soll Nummer B-42 aufsuchen?',
+        dialogue: [{ speaker: 'A', text: 'Nächste Nummer bitte: B-vier-zwei, B-42, für Passangelegenheiten und Anmeldung. Bitte gehen Sie zu Schalter neun im ersten Stock.' }],
+        options: ['a) Schalter 4 im Erdgeschoss.', 'b) Schalter 9 im 1. Stock.', 'c) Schalter 2 im 2. Stock.'],
+        correctIndex: 1,
+        erklaerung: 'Nummer B-42 wird zu Schalter neun im ersten Stock gebeten.'
+      },
+      {
+        id: 'a2m2_h2', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 2', maxPlays: 1,
+        situation: 'Sie hören eine Radiomeldung zum Verkehr:',
+        frage: 'Wo gibt es aktuell einen langen Stau?',
+        dialogue: [{ speaker: 'B', text: 'Verkehrsmeldung: Auf der Autobahn A8 Richtung Stuttgart gibt es wegen einer Baustelle acht Kilometer Stau. Die Umleitung über die Bundesstraße ist frei.' }],
+        options: ['a) Auf der Autobahn A8.', 'b) Auf der Bundesstraße.', 'c) Im Stadtzentrum von Stuttgart.'],
+        correctIndex: 0,
+        erklaerung: 'Auf der A8 Richtung Stuttgart gibt es acht Kilometer Stau.'
+      },
+      {
+        id: 'a2m2_h3', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 3', maxPlays: 1,
+        situation: 'Sie hören eine Nachricht auf Ihrem Anrufbeantworter:',
+        frage: 'Was muss Frau Mendes zur Wohnungsbesichtigung mitbringen?',
+        dialogue: [{ speaker: 'A', text: 'Guten Tag Frau Mendes, hier ist Immobilien Krüger. Wir sehen uns am Montag die Dreizimmerwohnung an. Bitte bringen Sie eine Kopie Ihres Ausweises und Ihren Arbeitsvertrag mit.' }],
+        options: ['a) Nur ihren Reisepass.', 'b) Ausweiskopie und Arbeitsvertrag.', 'c) Geld in bar.'],
+        correctIndex: 1,
+        erklaerung: 'Der Makler bittet um eine Ausweiskopie und den Arbeitsvertrag.'
+      },
+      {
+        id: 'a2m2_h4', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 4', maxPlays: 1,
+        situation: 'Sie hören eine Durchsage am Flughafen:',
+        frage: 'Was passiert mit Flug LH 402 nach Rom?',
+        dialogue: [{ speaker: 'B', text: 'Achtung Passagiere des Fluges LH 402 nach Rom! Der Abflug verspätet sich um fünfundvierzig Minuten und startet jetzt von Gate B14 statt B08.' }],
+        options: ['a) Er fällt aus.', 'b) Er fliegt 45 Minuten später ab Gate B14.', 'c) Er fliegt pünktlich ab Gate B08.'],
+        correctIndex: 1,
+        erklaerung: 'Der Flug startet 45 Minuten später von Gate B14.'
+      },
+      {
+        id: 'a2m2_h5', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 5', maxPlays: 1,
+        situation: 'Sie hören eine Information über Mülltrennung im Rathaus:',
+        frage: 'Wohin kommen alte Zeitungen und Kartons?',
+        dialogue: [{ speaker: 'A', text: 'Liebe Bürgerinnen und Bürger, denken Sie bitte an die richtige Mülltrennung: Altpapier und Kartons gehören in die blaue Tonne, Plastik in den gelben Sack.' }],
+        options: ['a) In die blaue Tonne.', 'b) In den gelben Sack.', 'c) In den Glascontainer.'],
+        correctIndex: 0,
+        erklaerung: 'Altpapier und Kartons gehören in die blaue Tonne.'
+      },
+      // TEIL 2
+      {
+        id: 'a2m2_h6', teil: 2, nummerLabel: 'Teil 2 · Aufgabe 6', maxPlays: 1,
+        situation: 'Interview mit der Köchin Lara über ihren Beruf:',
+        frage: 'Lara arbeitet schon seit ihrer Jugend in einem großen Hotel.',
+        dialogue: [
+          { speaker: 'A', text: 'Lara, du arbeitest jetzt als Köchin in einem großen Hotel. Wolltest du das schon immer werden?' },
+          { speaker: 'B', text: 'Eigentlich nicht! Nach der Schule habe ich zuerst zwei Jahre im Büro gearbeitet. Erst mit einundzwanzig habe ich meine Ausbildung zur Köchin begonnen.' }
+        ],
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 1,
+        erklaerung: 'Nach der Schule arbeitete sie erst im Büro und begann mit 21 Jahren die Kochausbildung.'
+      },
+      {
+        id: 'a2m2_h7', teil: 2, nummerLabel: 'Teil 2 · Aufgabe 7', maxPlays: 1,
+        situation: 'Fortsetzung des Interviews:',
+        frage: 'Lara kocht besonders gern vegetarische Gerichte.',
+        dialogue: [
+          { speaker: 'A', text: 'Was kochst du im Hotel am liebsten?' },
+          { speaker: 'B', text: 'Am meisten Spaß machen mir frische, vegetarische Menüs mit Kräutern aus unserem eigenen Garten.' }
+        ],
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 0,
+        erklaerung: 'Sie kocht am liebsten frische, vegetarische Menüs.'
+      },
+      {
+        id: 'a2m2_h8', teil: 2, nummerLabel: 'Teil 2 · Aufgabe 8', maxPlays: 1,
+        situation: 'Fortsetzung des Interviews:',
+        frage: 'Am Wochenende hat Lara immer frei.',
+        dialogue: [
+          { speaker: 'A', text: 'Hast du am Wochenende frei?' },
+          { speaker: 'B', text: 'Leider nein, am Samstag und Sonntag haben wir die meisten Gäste. Meine freien Tage sind Montag und Dienstag.' }
+        ],
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 1,
+        erklaerung: 'Ihre freien Tage sind Montag und Dienstag, weil am Wochenende die meisten Gäste kommen.'
+      },
+      // TEIL 3
+      {
+        id: 'a2m2_h9', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 9', maxPlays: 2,
+        frage: 'Warum geht Herr Sato zur Post?',
+        dialogue: [
+          { speaker: 'A', text: 'Guten Tag! Ich möchte dieses Paket nach Tokio schicken. Wie viel kostet der Versand?' },
+          { speaker: 'B', text: 'Legen Sie es bitte kurz auf die Waage ... Es wiegt vier Kilo. Das kostet mit Sendungsverfolgung zweiundvierzig Euro.' }
+        ],
+        options: ['a) Er möchte ein Paket ins Ausland schicken.', 'b) Er möchte ein Girokonto eröffnen.', 'c) Er kauft eine Monatskarte.'],
+        correctIndex: 0,
+        erklaerung: 'Herr Sato möchte ein vier Kilogramm schweres Paket nach Tokio schicken.'
+      },
+      {
+        id: 'a2m2_h10', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 10', maxPlays: 2,
+        frage: 'Was empfiehlt die Ärztin dem Patienten?',
+        dialogue: [
+          { speaker: 'A', text: 'Frau Doktor, mein Rücken tut seit einer Woche weh.' },
+          { speaker: 'B', text: 'Sie sitzen im Büro zu viel vor dem Computer. Machen Sie dreimal pro Woche Rückengymnastik und gehen Sie jeden Abend spazieren.' }
+        ],
+        options: ['a) Weniger schlafen.', 'b) Rückengymnastik und Spaziergänge.', 'c) Eine Woche nicht mehr essen.'],
+        correctIndex: 1,
+        erklaerung: 'Die Ärztin rät zu Rückengymnastik und täglichen Spaziergängen.'
+      },
+      {
+        id: 'a2m2_h11', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 11', maxPlays: 2,
+        frage: 'Wann findet die Firmenfeier statt?',
+        dialogue: [
+          { speaker: 'A', text: 'Feiern wir Weihnachten eigentlich am 18. Dezember?' },
+          { speaker: 'B', text: 'Nein, das Restaurant war am 18. schon ausgebucht. Unser Chef hat jetzt den 20. Dezember ab 19 Uhr reserviert.' }
+        ],
+        options: ['a) Am 18. Dezember.', 'b) Am 20. Dezember.', 'c) Am 24. Dezember.'],
+        correctIndex: 1,
+        erklaerung: 'Das Restaurant wurde für den 20. Dezember ab 19 Uhr reserviert.'
+      },
+      {
+        id: 'a2m2_h12', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 12', maxPlays: 2,
+        frage: 'Wie war die Kindheit von Herrn Bergmann?',
+        dialogue: [
+          { speaker: 'A', text: 'Herr Bergmann, sind Sie eigentlich in der Stadt aufgewachsen?' },
+          { speaker: 'B', text: 'Überhaupt nicht! Ich bin in einem winzigen Bergdorf groß geworden. Wir hatten Kühe, Hühner und einen großen Garten, aber keinen Bus zur Schule – ich musste immer mit dem Fahrrad fahren.' }
+        ],
+        options: ['a) Er wohnte in einer Großstadt.', 'b) Er wuchs auf dem Land in einem Dorf auf.', 'c) Er ging nicht zur Schule.'],
+        correctIndex: 1,
+        erklaerung: 'Herr Bergmann ist in einem kleinen Bergdorf mit Tieren und Garten aufgewachsen.'
+      }
+    ],
+    lesenQuestions: [
+      {
+        id: 'a2m2_l1', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 1',
+        kontextTitel: 'Umwelttipps für den Haushalt',
+        textPassage: 'Viele Familien können im Winter viel Energie sparen, wenn sie richtig lüften. Statt das Fenster stundenlang gekippt zu lassen, sollte man zweimal täglich für fünf Minuten alle Fenster weit öffnen und dabei die Heizung ausschalten.',
+        frage: 'Beim kurzen Lüften soll man die Heizung ausmachen.',
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 0,
+        erklaerung: 'Beim Öffnen der Fenster sollte man die Heizung ausschalten.'
+      },
+      {
+        id: 'a2m2_l2', teil: 1, nummerLabel: 'Teil 1 · Aufgabe 2',
+        kontextTitel: 'Umwelttipps für den Haushalt',
+        textPassage: 'Statt das Fenster stundenlang gekippt zu lassen, sollte man zweimal täglich für fünf Minuten alle Fenster weit öffnen.',
+        frage: 'Es ist energiesparend, das Fenster den ganzen Tag offen zu lassen.',
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 1,
+        erklaerung: 'Im Text wird ausdrücklich empfohlen, die Fenster nur zweimal täglich für fünf Minuten weit zu öffnen.'
+      },
+      {
+        id: 'a2m2_l3', teil: 2, nummerLabel: 'Teil 2 · Aufgabe 3',
+        kontextTitel: 'Stellenanzeigen im Internet',
+        textPassage: 'Anzeige A: Bäckerei Sonnenschein sucht Verkäuferin in Teilzeit (20 Std./Woche, Vormittags). Freundlichkeit und Grundkenntnisse in Deutsch erwünscht.',
+        textPassageB: 'Anzeige B: Logistik-Zentrum Nord sucht LKW-Fahrer in Vollzeit für Nachtfahrten. Führerschein Klasse CE und 3 Jahre Erfahrung notwendig.',
+        frage: 'Sie können vormittags 20 Stunden pro Woche arbeiten und sprechen gern mit Kunden. Welche Stelle passt?',
+        options: ['Anzeige A (Bäckerei Sonnenschein)', 'Anzeige B (Logistik-Zentrum)'],
+        correctIndex: 0,
+        erklaerung: 'Anzeige A bietet genau eine Teilzeitstelle vormittags mit 20 Stunden im Verkauf an.'
+      },
+      {
+        id: 'a2m2_l4', teil: 2, nummerLabel: 'Teil 2 · Aufgabe 4',
+        kontextTitel: 'Bürgerportal der Stadt',
+        textPassage: 'Bereich A: Online-Terminvergabe Bürgeramt — Buchen Sie Ihren Termin für Reisepass, Personalausweis und Wohnsitz-Anmeldung bequem von zu Hause.',
+        textPassageB: 'Bereich B: Fundbüro — Haben Sie im Bus oder Park Ihren Schlüssel oder Ihre Tasche verloren? Suchen Sie in unserer täglichen Fundliste.',
+        frage: 'Sie sind neu umgezogen und müssen innerhalb von zwei Wochen Ihre Adresse anmelden.',
+        options: ['Bereich A (Bürgeramt)', 'Bereich B (Fundbüro)'],
+        correctIndex: 0,
+        erklaerung: 'Für die Wohnsitz-Anmeldung bucht man online einen Termin beim Bürgeramt.'
+      },
+      {
+        id: 'a2m2_l5', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 5',
+        kontextTitel: 'E-Mail vom Sportverein',
+        textPassage: 'Liebe Vereinsmitglieder! Unser Schwimmkurs am Montagabend fällt wegen einer Reparatur am Becken leider aus. Als Ersatz bieten wir allen Teilnehmern am Mittwoch um 19 Uhr kostenloses Lauftraining im Stadtpark an.',
+        frage: 'Am Montagabend findet ein Lauftraining im Schwimmbad statt.',
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 1,
+        erklaerung: 'Das Ersatz-Lauftraining findet am Mittwoch im Stadtpark statt.'
+      },
+      {
+        id: 'a2m2_l6', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 6',
+        kontextTitel: 'E-Mail vom Sportverein',
+        textPassage: 'Als Ersatz bieten wir allen Teilnehmern am Mittwoch um 19 Uhr kostenloses Lauftraining im Stadtpark an.',
+        frage: 'Für das Lauftraining am Mittwoch müssen die Mitglieder nichts extra bezahlen.',
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 0,
+        erklaerung: 'Das Training ist ausdrücklich „kostenlos“.'
+      },
+      {
+        id: 'a2m2_l7', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 7',
+        kontextTitel: 'Brief von der Krankenkasse',
+        textPassage: 'Sehr geehrter Herr Wickramasinghe, vielen Dank für Ihren Antrag. Da wir auch Ihre Gesundheit im Ausland schützen wollen, senden wir Ihnen anbei Ihre neue Europäische Krankenversicherungskarte kostenlos zu.',
+        frage: 'Herr Wickramasinghe muss für die neue Karte 25 Euro bezahlen.',
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 1,
+        erklaerung: 'Die neue Karte wird ausdrücklich kostenlos zugesandt.'
+      },
+      {
+        id: 'a2m2_l8', teil: 3, nummerLabel: 'Teil 3 · Aufgabe 8',
+        kontextTitel: 'Nachricht der Schulleitung',
+        textPassage: 'Liebe Eltern! Am 15. Juni findet unser großes Sommerfest auf dem Schulhof statt. Jede Familie wird gebeten, ein kleines Gericht oder Obst für das gemeinsame Buffet mitzubringen. Getränke verkauft die Klasse 4b.',
+        frage: 'Eltern sollen etwas zu essen für das Buffet mitbringen.',
+        options: ['Richtig', 'Falsch'],
+        correctIndex: 0,
+        erklaerung: 'Jede Familie soll ein Gericht oder Obst mitbringen.'
+      }
+    ],
+    schreiben: {
+      teil1Titel: 'Teil 1 · Kurze Nachricht an den Nachbarn (20–30 Wörter)',
+      teil1Kontext: 'Sie fahren für fünf Tage in den Urlaub und bitten Ihren Nachbarn Herrn Keller, Ihre Pflanzen zu gießen.',
+      formFields: [
+        { id: 's1', label: 'Anrede', placeholder: 'Lieber Herr Keller,', sampleValue: 'Lieber Herr Keller,' },
+        { id: 's2', label: 'Nachricht (Grund + Zeitraum + Bitte + Dank)', placeholder: 'Schreiben Sie Ihre Nachricht...', sampleValue: 'ich fahre von Montag bis Freitag in den Urlaub. Könnten Sie bitte meine Pflanzen auf dem Balkon gießen? Den Schlüssel werfe ich heute Abend in Ihren Briefkasten. Vielen Dank! Viele Grüße, Kasun' }
+      ],
+      teil2Titel: 'Teil 2 · Bewerbungs-E-Mail schreiben (30–40 Wörter)',
+      teil2Aufgabe: 'Sie haben in der Zeitung eine Anzeige für eine Stelle als Kellner/in im Café „Stadtgarten“ gelesen und möchten sich bewerben.',
+      teil2Punkte: [
+        'Warum schreiben Sie? (Interesse an der Stelle)',
+        'Was haben Sie schon gemacht? (Erfahrung)',
+        'Wann können Sie arbeiten und wann haben Sie Zeit für ein Gespräch?'
+      ],
+      minWords: 32,
+      musterloesung: 'Sehr geehrte Damen und Herren,\nich habe Ihre Anzeige gelesen und bewerbe mich um die Stelle als Kellner im Café Stadtgarten. Ich habe schon zwei Jahre Erfahrung in einem Restaurant gesammelt und arbeite gern am Wochenende. Über eine Einladung zu einem Gespräch freue ich mich sehr.\nMit freundlichen Grüßen\nNadeesha Perera'
+    },
+    sprechenCards: [
+      {
+        id: 'a2m2_sp1', teil: 1,
+        titel: 'Teil 1 · Fragen stellen & beantworten',
+        anweisung: 'Stellen Sie Ihrem Partner Fragen zu den Stichpunkten und beantworten Sie seine Fragen ausführlich.',
+        stichpunkte: ['Verkehrsmittel / Arbeitsweg', 'Urlaubsreisen', 'Lieblingsjahreszeit', 'Einkaufen / Kleidung'],
+        beispielAntwort: '„Wie fährst du jeden Morgen zur Arbeit oder zum Deutschkurs?“ — „Ich fahre meistens mit der S-Bahn, weil das schneller und umweltfreundlicher als das Auto ist.“',
+        visualTag: 'train'
+      },
+      {
+        id: 'a2m2_sp2', teil: 2,
+        titel: 'Teil 2 · Monolog (Umweltschutz im Alltag)',
+        anweisung: 'Sprechen Sie etwa 2 Minuten über dieses Thema und nennen Sie konkrete Beispiele aus Ihrem Alltag.',
+        thema: 'Was tue ich für die Umwelt?',
+        stichpunkte: ['Müll trennen', 'Wasser und Strom sparen', 'Verkehrsmittel', 'Plastik vermeiden'],
+        beispielAntwort: 'Umweltschutz ist mir sehr wichtig. Zu Hause trenne ich Papier, Glas und Plastik genau. Beim Einkaufen nehme ich immer eine Stofftasche mit, damit ich keine Plastiktüten brauche. Außerdem schalte ich das Licht immer aus, wenn ich das Zimmer verlasse.',
+        visualTag: 'recycle'
+      },
+      {
+        id: 'a2m2_sp3', teil: 3,
+        titel: 'Teil 3 · Gemeinsam einen Ausflug planen',
+        anweisung: 'Sie möchten am Sonntag mit Ihrer Lerngruppe einen Ausflug in die Natur machen. Einigen Sie sich auf einen genauen Plan.',
+        thema: 'Sonntagsausflug ins Grüne',
+        stichpunkte: ['Wohin fahren wir (See / Berge / Wald)?', 'Wie kommen wir dorthin (Zug / Rad)?', 'Was nehmen wir zum Picknick mit?', 'Treffpunkt und Uhrzeit'],
+        beispielAntwort: '„Wollen wir am Sonntag zum Starnberger See fahren?“ — „Super Idee! Wenn das Wetter schön ist, können wir um 9:30 Uhr die S-Bahn nehmen. Ich bringe belegte Brötchen mit und du kaufst das Obst, einverstanden?“',
+        visualTag: 'nature'
+      }
+    ]
+  }
+];

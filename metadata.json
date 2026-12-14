@@ -1,0 +1,6 @@
+{
+  "name": "HelloGerman A1",
+  "description": "Bilingual Sinhala & English Goethe-Zertifikat A1 Start Deutsch 1 Listening, Real Exam Simulator with Animated Examiner, German Alphabet & Categorized Vocabulary PWA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
