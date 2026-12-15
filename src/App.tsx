@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { lazy, Suspense, useCallback, useMemo, useState } from 'react';
 import {
   Award,
   BookOpen,
@@ -17,11 +17,31 @@ import { A2_CURRICULUM } from './data/a2Curriculum';
 import { CurriculumChapter, MainTab } from './types';
 import { useGameProgress } from './hooks/useGameProgress';
 import { SkillPathView } from './components/SkillPathView';
-import { LessonPlayerModal } from './components/LessonPlayerModal';
-import { PracticeHubView, PracticeSubTab } from './components/PracticeHubView';
-import { GrammarView } from './components/GrammarView';
-import { GoetheExamView } from './components/GoetheExamView';
-import { ProfileQuestsView } from './components/ProfileQuestsView';
+import type { PracticeSubTab } from './components/PracticeHubView';
+
+// Lazy-load the heavier tab views (and their data) so the first screen
+// only downloads the Learn path instead of the whole app at once.
+const LessonPlayerModal = lazy(async () => ({
+  default: (await import('./components/LessonPlayerModal')).LessonPlayerModal,
+}));
+const PracticeHubView = lazy(async () => ({
+  default: (await import('./components/PracticeHubView')).PracticeHubView,
+}));
+const GrammarView = lazy(async () => ({
+  default: (await import('./components/GrammarView')).GrammarView,
+}));
+const GoetheExamView = lazy(async () => ({
+  default: (await import('./components/GoetheExamView')).GoetheExamView,
+}));
+const ProfileQuestsView = lazy(async () => ({
+  default: (await import('./components/ProfileQuestsView')).ProfileQuestsView,
+}));
+
+const ViewLoading = () => (
+  <div className="py-16 text-center text-sm font-black text-slate-400" role="status">
+    Laden…
+  </div>
+);
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { FloatingRewardToast, FloatingXpToast } from './components/FloatingXpToast';
@@ -399,6 +419,7 @@ export default function App() {
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.18 }}
             >
+              <Suspense fallback={<ViewLoading />}>
               {activeTab === 'learn' && (
                 <SkillPathView
                   chapters={levelChapters}
@@ -449,6 +470,7 @@ export default function App() {
                   onResetProgress={resetProgress}
                 />
               )}
+              </Suspense>
             </motion.div>
           </AnimatePresence>
         </main>
@@ -484,6 +506,7 @@ export default function App() {
       {/* Chapter Interactive Lesson Modal */}
       <AnimatePresence>
         {activeChapter && (
+          <Suspense fallback={null}>
           <LessonPlayerModal
             chapter={activeChapter}
             uiLang={state.uiLang}
@@ -495,6 +518,7 @@ export default function App() {
             onRefillHearts={() => refillHearts(0)}
             onCompleteQuiz={handleCompleteQuiz}
           />
+          </Suspense>
         )}
       </AnimatePresence>
 
